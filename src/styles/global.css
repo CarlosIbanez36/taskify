@@ -32,9 +32,10 @@
   --bg-page: #f1f5f9;
   --bg-surface: #ffffff;
   --bg-surface-secondary: #f8fafc;
-  --bg-surface-hover: #f8fafc;
+  --bg-card: var(--bg-surface);
+  --bg-surface-hover: var(--bg-surface-secondary);
   --bg-backdrop: rgba(15, 23, 42, 0.25);
-  --bg-muted: #f1f5f9;
+  --bg-muted: var(--bg-page);
   --bg-muted-translucent: rgba(248, 250, 252, 0.6);
 
   /* Colores de Texto */
@@ -42,12 +43,12 @@
   --text-secondary: #334155;
   --text-muted: #64748b;
   --text-subtle: #94a3b8;
-  --text-on-primary: #ffffff;
+  --text-on-primary: var(--bg-surface);
 
   /* Bordes */
   --border-color: #e2e8f0;
   --border-color-strong: #cbd5e1;
-  --border-color-focus: #6b47f5;
+  --border-color-focus: var(--color-primary-light);
 
   /* Estados (Alertas / Badges) */
   --color-danger: #dc2626;
@@ -80,6 +81,7 @@
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
   --shadow-focus: 0 0 0 3px rgba(107, 71, 245, 0.2);
+  --shadow-danger: 0 4px 6px -1px rgba(220, 38, 38, 0.18), 0 2px 4px -2px rgba(220, 38, 38, 0.14);
 
   /* Transiciones */
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -95,7 +97,7 @@ html.dark {
   /* Colores de Marca ajustados a oscuro */
   --color-primary: #c4b5fd;
   --color-primary-hover: #ddd6fe;
-  --color-primary-light: #ddd6fe;
+  --color-primary-light: var(--color-primary-hover);
   --color-primary-subtle: rgba(107, 71, 245, 0.15);
   --color-primary-subtle-hover: rgba(107, 71, 245, 0.25);
 
@@ -103,16 +105,17 @@ html.dark {
   --bg-page: #020617;
   --bg-surface: #0f172a;
   --bg-surface-secondary: #1e293b;
-  --bg-surface-hover: #1e293b;
+  --bg-card: var(--bg-surface-secondary);
+  --bg-surface-hover: var(--bg-surface-secondary);
   --bg-backdrop: rgba(2, 6, 23, 0.6);
-  --bg-muted: #1e293b;
+  --bg-muted: var(--bg-surface-secondary);
   --bg-muted-translucent: rgba(30, 41, 59, 0.6);
 
   /* Textos oscuros */
   --text-primary: #f1f5f9;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
-  --text-subtle: #94a3b8;
+  --text-subtle: var(--text-muted);
 
   /* Bordes oscuros */
   --border-color: #334155;
@@ -128,9 +131,10 @@ html.dark {
   --color-warning-bg: rgba(245, 158, 11, 0.15);
 
   /* Sombras más marcadas en oscuro */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 2px 0 rgba(51, 65, 85, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(51, 65, 85, 0.4), 0 2px 4px -2px rgba(51, 65, 85, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(51, 65, 85, 0.5), 0 4px 6px -4px rgba(51, 65, 85, 0.4);
+  --shadow-danger: 0 4px 8px -1px rgba(248, 113, 113, 0.3), 0 2px 5px -2px rgba(248, 113, 113, 0.22);
 }
 
 /* ==========================================================================

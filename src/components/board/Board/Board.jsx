@@ -1,11 +1,7 @@
 import styles from "./Board.module.css";
 import tasks from "../../../data/mocks/task.json";
 import BoardColumn from "../BoardColumn/BoardColumn";
-import {
-  TASK_STATUSES,
-  TASK_STATUS,
-  TASK_STATUS_LABELS,
-} from "../../../utils/constants";
+import { TASK_STATUSES, TASK_STATUS, TASK_STATUS_LABELS } from "../../../utils/constants";
 
 function Board() {
   const itemsByStatus = TASK_STATUSES.reduce((collection, status) => {
