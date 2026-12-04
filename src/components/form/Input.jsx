@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import './Input.css';
+import '../../styles/components/Input.css';
 
 export default function Input({
   label,
@@ -17,24 +17,36 @@ export default function Input({
   className = '',
   ...rest
 }) {
+  const { className: inputClassName = '', ...inputRest } = rest;
   const generatedId = useId();
   const inputId = id || generatedId;
   const errorId = `${inputId}-error`;
   const helperId = `${inputId}-helper`;
 
-  const describedBy = [
-    error ? errorId : null,
-    helperText ? helperId : null,
+  const describedBy =
+    [error ? errorId : null, helperText ? helperId : null]
+      .filter(Boolean)
+      .join(' ') || undefined;
+
+  const controlClassName = [
+    'form-field__control',
+    error ? 'form-field__control--error' : '',
+    inputClassName,
   ]
     .filter(Boolean)
-    .join(' ') || undefined;
+    .join(' ');
 
   return (
     <div className={`form-field ${className}`.trim()}>
       {label && (
         <label htmlFor={inputId} className="form-field__label">
           {label}
-          {required && <span className="form-field__required" aria-hidden="true"> *</span>}
+          {required && (
+            <span className="form-field__required" aria-hidden="true">
+              {' '}
+              *
+            </span>
+          )}
         </label>
       )}
 
@@ -50,8 +62,8 @@ export default function Input({
         autoComplete={autoComplete}
         aria-invalid={Boolean(error)}
         aria-describedby={describedBy}
-        className={`form-field__control ${error ? 'form-field__control--error' : ''}`.trim()}
-        {...rest}
+        className={controlClassName}
+        {...inputRest}
       />
 
       {error ? (

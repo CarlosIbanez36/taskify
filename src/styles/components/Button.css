@@ -6,6 +6,7 @@
   border-radius: var(--radius-md);
   font-weight: var(--font-weight-medium);
   line-height: 1.25;
+  cursor: pointer;
   transition:
     background-color var(--transition-fast),
     border-color var(--transition-fast),
@@ -14,20 +15,22 @@
   white-space: nowrap;
 }
 
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 .btn--sm {
-  min-height: 36px;
   padding: var(--space-1) var(--space-3);
   font-size: var(--font-size-xs);
 }
 
 .btn--md {
-  min-height: 44px; /* área táctil cómoda en Mobile First */
   padding: var(--space-2) var(--space-4);
   font-size: var(--font-size-sm);
 }
 
 .btn--lg {
-  min-height: 48px;
   padding: var(--space-3) var(--space-5);
   font-size: var(--font-size-base);
 }

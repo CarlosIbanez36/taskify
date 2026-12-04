@@ -17,17 +17,25 @@
 
 .form-field__control {
   width: 100%;
-  min-height: 44px; /* área táctil cómoda en Mobile First */
   padding: var(--space-2) var(--space-3);
   background-color: var(--bg-surface);
   color: var(--text-primary);
   border: 1px solid var(--border-color-strong);
   border-radius: var(--radius-md);
+  font-family: inherit;
   font-size: var(--font-size-base);
+  line-height: 1.4;
   transition:
     border-color var(--transition-fast),
     box-shadow var(--transition-fast),
     background-color var(--transition-fast);
+}
+
+.form-field__control:focus,
+.form-field__control:focus-visible {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 20%, transparent);
 }
 
 .form-field__control::placeholder {
@@ -43,6 +51,12 @@
 .form-field__control--error {
   border-color: var(--color-danger);
   background-color: var(--color-danger-bg);
+}
+
+.form-field__control--error:focus,
+.form-field__control--error:focus-visible {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-danger) 20%, transparent);
 }
 
 .form-field__error {

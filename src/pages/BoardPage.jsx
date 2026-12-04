@@ -1,5 +1,5 @@
 import Button from '../components/common/Button';
-import './BoardPage.css';
+import '../styles/pages/BoardPage.css';
 
 export default function BoardPage({
   user,

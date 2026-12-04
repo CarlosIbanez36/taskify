@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import AuthLayout from '../components/layout/AuthLayout';
-import Input from '../components/common/Input';
+import Input from "../components/form/Input";
 import Button from '../components/common/Button';
+
 
 export default function RegisterPage({
   onNavigateToLogin,

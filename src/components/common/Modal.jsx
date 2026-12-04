@@ -1,5 +1,5 @@
 import { useEffect, useId } from 'react';
-import './Modal.css';
+import '../../styles/components/Modal.css';
 
 export default function Modal({
   isOpen,

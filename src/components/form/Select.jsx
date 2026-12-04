@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import './Input.css';
+import Input from "../components/form/Input";
 
 export default function Select({
   label,
@@ -17,24 +17,36 @@ export default function Select({
   children,
   ...rest
 }) {
+  const { className: selectClassName = '', ...selectRest } = rest;
   const generatedId = useId();
   const selectId = id || generatedId;
   const errorId = `${selectId}-error`;
   const helperId = `${selectId}-helper`;
 
-  const describedBy = [
-    error ? errorId : null,
-    helperText ? helperId : null,
+  const describedBy =
+    [error ? errorId : null, helperText ? helperId : null]
+      .filter(Boolean)
+      .join(' ') || undefined;
+
+  const controlClassName = [
+    'form-field__control',
+    error ? 'form-field__control--error' : '',
+    selectClassName,
   ]
     .filter(Boolean)
-    .join(' ') || undefined;
+    .join(' ');
 
   return (
     <div className={`form-field ${className}`.trim()}>
       {label && (
         <label htmlFor={selectId} className="form-field__label">
           {label}
-          {required && <span className="form-field__required" aria-hidden="true"> *</span>}
+          {required && (
+            <span className="form-field__required" aria-hidden="true">
+              {' '}
+              *
+            </span>
+          )}
         </label>
       )}
 
@@ -47,8 +59,8 @@ export default function Select({
         disabled={disabled}
         aria-invalid={Boolean(error)}
         aria-describedby={describedBy}
-        className={`form-field__control ${error ? 'form-field__control--error' : ''}`.trim()}
-        {...rest}
+        className={controlClassName}
+        {...selectRest}
       >
         {placeholder && (
           <option value="" disabled={required}>
@@ -56,11 +68,11 @@ export default function Select({
           </option>
         )}
 
-        {options.map((opt) => {
+        {options.map((opt, index) => {
           const optionValue = typeof opt === 'object' ? opt.value : opt;
           const optionLabel = typeof opt === 'object' ? opt.label : opt;
           return (
-            <option key={optionValue} value={optionValue}>
+            <option key={optionValue ?? index} value={optionValue}>
               {optionLabel}
             </option>
           );

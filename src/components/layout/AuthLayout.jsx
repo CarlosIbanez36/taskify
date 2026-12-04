@@ -1,4 +1,4 @@
-import './AuthLayout.css';
+import "../../styles/pages/AuthLayout.css";
 
 export default function AuthLayout({
   title,
