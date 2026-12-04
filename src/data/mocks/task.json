@@ -1,0 +1,134 @@
+[
+  {
+    "id": "task_1732100001",
+    "projectId": "proj_987654",
+    "title": "Design the dashboard layout",
+    "description": "Create the main dashboard structure, including navigation and project overview.",
+    "status": "in_progress",
+    "priority": "high",
+    "dueDate": "2026-12-08",
+    "createdAt": "2026-12-01T09:00:00Z",
+    "updatedAt": "2026-12-03T14:30:00Z"
+  },
+  {
+    "id": "task_1732100002",
+    "projectId": "proj_987654",
+    "title": "Implement user authentication",
+    "description": "Develop the login and registration pages with form validation.",
+    "status": "pending",
+    "priority": "high",
+    "dueDate": "2026-12-10",
+    "createdAt": "2026-12-01T10:15:00Z",
+    "updatedAt": "2026-12-01T10:15:00Z"
+  },
+  {
+    "id": "task_1732100003",
+    "projectId": "proj_987654",
+    "title": "Create reusable button components",
+    "description": "Build reusable buttons with different variants, sizes, and interaction states.",
+    "status": "completed",
+    "priority": "medium",
+    "dueDate": "2026-12-03",
+    "createdAt": "2026-11-28T11:00:00Z",
+    "updatedAt": "2026-12-02T16:45:00Z"
+  },
+  {
+    "id": "task_1732100004",
+    "projectId": "proj_987654",
+    "title": "Set up project structure",
+    "description": "Configure the folder structure, development environment, and project dependencies.",
+    "status": "completed",
+    "priority": "high",
+    "dueDate": "2026-12-02",
+    "createdAt": "2026-11-27T08:30:00Z",
+    "updatedAt": "2026-12-01T12:00:00Z"
+  },
+  {
+    "id": "task_1732100005",
+    "projectId": "proj_987654",
+    "title": "Develop the Kanban board",
+    "description": "Build a responsive Kanban board with draggable task cards and customizable columns.",
+    "status": "in_progress",
+    "priority": "high",
+    "dueDate": "2026-12-12",
+    "createdAt": "2026-12-02T09:20:00Z",
+    "updatedAt": "2026-12-04T08:15:00Z"
+  },
+  {
+    "id": "task_1732100006",
+    "projectId": "proj_987654",
+    "title": "Write unit tests",
+    "description": "Add unit tests for the main application components and verify expected behavior.",
+    "status": "pending",
+    "priority": "medium",
+    "dueDate": "2026-12-16",
+    "createdAt": "2026-12-02T13:00:00Z",
+    "updatedAt": "2026-12-02T13:00:00Z"
+  },
+  {
+    "id": "task_1732100007",
+    "projectId": "proj_987654",
+    "title": "Review responsive layouts",
+    "description": "Check the application across different screen sizes and fix layout inconsistencies.",
+    "status": "review",
+    "priority": "medium",
+    "dueDate": "2026-12-07",
+    "createdAt": "2026-12-01T15:30:00Z",
+    "updatedAt": "2026-12-04T09:00:00Z"
+  },
+  {
+    "id": "task_1732100008",
+    "projectId": "proj_987654",
+    "title": "Optimize image loading",
+    "description": "Improve image performance by implementing lazy loading and responsive image sources.",
+    "status": "pending",
+    "priority": "low",
+    "dueDate": "2026-12-20",
+    "createdAt": "2026-12-03T10:00:00Z",
+    "updatedAt": "2026-12-03T10:00:00Z"
+  },
+  {
+    "id": "task_1732100009",
+    "projectId": "proj_987654",
+    "title": "Fix navigation menu issues",
+    "description": "Resolve navigation bugs affecting mobile devices and improve menu accessibility.",
+    "status": "in_progress",
+    "priority": "urgent",
+    "dueDate": "2026-12-05",
+    "createdAt": "2026-11-30T09:45:00Z",
+    "updatedAt": "2026-12-04T08:30:00Z"
+  },
+  {
+    "id": "task_1732100010",
+    "projectId": "proj_987654",
+    "title": "Prepare project documentation",
+    "description": "Document the application architecture, installation process, and development guidelines.",
+    "status": "pending",
+    "priority": "low",
+    "dueDate": "2026-12-22",
+    "createdAt": "2026-12-03T11:30:00Z",
+    "updatedAt": "2026-12-03T11:30:00Z"
+  },
+  {
+    "id": "task_1732100011",
+    "projectId": "proj_987654",
+    "title": "Test task filtering and sorting",
+    "description": "Verify that users can filter tasks by priority and status and sort them by due date.",
+    "status": "review",
+    "priority": "high",
+    "dueDate": "2026-12-06",
+    "createdAt": "2026-12-02T14:00:00Z",
+    "updatedAt": "2026-12-04T09:15:00Z"
+  },
+  {
+    "id": "task_1732100012",
+    "projectId": "proj_987654",
+    "title": "Improve application accessibility",
+    "description": "Add accessible labels, keyboard navigation, and appropriate color contrast.",
+    "status": "pending",
+    "priority": "medium",
+    "dueDate": "2026-12-18",
+    "createdAt": "2026-12-03T14:00:00Z",
+    "updatedAt": "2026-12-03T14:00:00Z"
+  }
+]
