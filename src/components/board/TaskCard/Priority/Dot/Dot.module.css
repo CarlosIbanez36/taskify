@@ -1,0 +1,10 @@
+.dot {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: var(--radius-full);
+  background-color: var(--border-color-strong);
+}
+
+.active {
+  background-color: var(--color-primary);
+}
