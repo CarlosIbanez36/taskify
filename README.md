@@ -12,8 +12,6 @@ Aplicación web desarrollada en **React** y desplegada en **Firebase** (Authenti
 - **✅ Gestión Integral de Tareas:** Creación, consulta, edición y eliminación de tareas desde un panel lateral unificado (`PageSlide`) con advertencia de cambios sin guardar, niveles de prioridad (_Baja_, _Media_, _Alta_) y fechas límite (`DD/MM/AAAA`).
 - **♿ Accesibilidad e Interfaz:** Diseño adaptable, componentes reutilizables, modo oscuro (`ThemeToggle`) y alto contraste.
 
-_(Consulta el alcance completo y futuras ampliaciones en [`docs/features.md`](docs/features.md))._
-
 ---
 
 ## 🛠️ Stack Tecnológico
