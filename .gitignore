@@ -20,3 +20,6 @@ build/
 # Sistema
 .DS_Store
 *.log
+
+# React Component Preview
+previewConfig.json
