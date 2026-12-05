@@ -1,0 +1,106 @@
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.item, .item2 {
+    width: fit-content;
+    padding: 0.4rem 0.8rem;
+    white-space: nowrap;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.item {
+    background-color: rgb(76, 0, 255);
+    color: white;
+}
+
+.item2 {
+    background-color: rgb(255, 255, 255);
+    color: black;
+    padding: 0.4rem 0.6rem;
+}
+
+.buscador {
+    margin-left: auto;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+    width: 250px;
+    font-size: 0.9rem;
+}
+
+.buscador:focus {
+    border-color: rgb(76, 0, 255);
+}
+
+.NomPrograma {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem; /* Separa la línea inverior (Buscador) de la línea superior (Add Task) */
+    width: 100%;
+    padding: 1rem 1.5rem;
+    box-sizing: border-box;
+    /* height: 4rem;
+    margin: 0 auto; */
+}
+
+.container1 {
+    width: 100%;
+    /* background-color: rgb(255, 0, 234); */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.container2 {
+    width: 100%;
+    /* background-color: rgb(0, 17, 255); */
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* .logo {
+    height: 2rem;
+    /* background-color: yellow; */
+    /*display: flex;
+    align-items: center;*/
+/* } */
+
+.logo {
+    display: flex;
+    align-items: center;
+    /* height: 100%; */
+    gap: 0.5rem;
+}
+
+.logoIcon {
+    height: 1.5rem;
+    width: auto;
+    color: rgb(76, 0, 255);
+}
+
+.logo img {
+    height: 2rem;
+    width: auto;
+    max-width: 150px;
+    object-fit: contain;
+    display: block;
+}
+
+.nav_item {
+    width: auto;
+    height: 1rem;
+    background-color: black;
+    display: flex;
+}
