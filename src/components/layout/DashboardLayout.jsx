@@ -3,7 +3,6 @@ import BoardHeader from "../board/BoardHeader/BoardHeader";
 import Sidebar from "./Sidebar";
 import styles from "./DashboardLayout.module.css";
 
-// 1. Recibimos { children } en los parámetros
 function DashboardLayout({ children }) {
   const [proyectos] = useState([
     { id: 1, nombre: 'Primer proyecto' },
@@ -12,21 +11,26 @@ function DashboardLayout({ children }) {
   ]);
 
   const [activeProjectId, setActiveProjectId] = useState(2);
+  // 1. Estado para el modo oscuro
+  const [darkMode, setDarkMode] = useState(false);
+
   const activeProject = proyectos.find((p) => p.id === activeProjectId);
+  const toggleDarkMode = () => setDarkMode((prev) => !prev);
 
   return (
-    <div className={styles.wrapper}>
+    /* 2. Añadimos la clase styles.dark cuando darkMode sea true */
+    <div className={`${styles.wrapper} ${darkMode ? 'dark' : ''}`}>
       <div className={styles.appLayout}>
         <Sidebar 
           proyectos={proyectos}
           activeProjectId={activeProjectId}
           onSelectProject={setActiveProjectId}
+          darkMode={darkMode}
+          onToggleDarkMode={toggleDarkMode}
         />
 
         <main className={styles.mainContent}>
           <BoardHeader project={activeProject} />
-          
-          {/* 2. Aquí aparecerá lo que tu compañero meta dentro de <DashboardLayout> */}
           {children}
         </main>
       </div>

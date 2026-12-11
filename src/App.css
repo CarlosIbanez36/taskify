@@ -1,0 +1,32 @@
+/* :root { */
+  /* --bg-page: #f1f5f9; */
+  /* --bg-surface: #ffffff; */
+  /* --bg-surface: #fff; */
+  /* --bg-hover: #e9ecef; */
+  /* --bg-active-project: #f3e8ff; */
+  /* --border-color: #e0e0e0; */
+
+
+  /* --text-primary: #1f2937;
+  --text-secondary: #374151;
+  --text-muted: #6b7280; */
+  /* --color-primary: rgb(76, 0, 255); */
+  /* --bg-surface-secondary: #ede9fe; */
+  /* --bg-surface-secondary: #098dda; */
+  /* --logo-bg: transparent; */
+/* } */
+
+.dark {
+  --bg-page: #0b0f19;
+  --bg-surface: #111827;
+  --bg-surface: #182032;
+  --bg-hover: rgba(255, 255, 255, 0.08);
+  --bg-active-project: rgba(192, 132, 252, 0.18);
+  --border-color: #2d3748;
+  --text-primary: #f9fafb;
+  --text-secondary: #e2e8f0;
+  --text-muted: #94a3b8;
+  --color-primary: #c084fc;
+  --bg-surface-secondary: rgba(192, 132, 252, 0.14);
+  --logo-bg: #ffffff;
+}
