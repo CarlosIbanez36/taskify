@@ -72,12 +72,6 @@ function App() {
         <main className="mainContent">
           {/* 5. Pasamos el proyecto activo al Header */}
           <BoardHeader project={activeProject} />
-          
-          <div className="tasksGrid">
-            <div className="taskCard">Tarea de prueba 1</div>
-            <div className="taskCard">Tarea de prueba 2</div>
-            <div className="taskCard">Tarea de prueba 3</div>
-          </div>
         </main>
       </div>
     </>
