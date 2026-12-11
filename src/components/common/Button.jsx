@@ -1,25 +1,24 @@
-import './Button.css';
-
+import "../../styles/components/Button.css";
 export default function Button({
   children,
-  type = 'button',
-  variant = 'primary', // 'primary' | 'secondary' | 'ghost' | 'danger'
-  size = 'md',         // 'sm' | 'md' | 'lg'
+  type = "button",
+  variant = "primary", // 'primary' | 'secondary' | 'ghost' | 'danger'
+  size = "md", // 'sm' | 'md' | 'lg'
   fullWidth = false,
   disabled = false,
   onClick,
-  className = '',
+  className = "",
   ...rest
 }) {
   const classes = [
-    'btn',
+    "btn",
     `btn--${variant}`,
     `btn--${size}`,
-    fullWidth ? 'btn--full' : '',
+    fullWidth ? "btn--full" : "",
     className,
   ]
     .filter(Boolean)
-    .join(' ');
+    .join(" ");
 
   return (
     <button
