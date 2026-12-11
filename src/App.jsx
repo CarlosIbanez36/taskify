@@ -1,6 +1,10 @@
+import Board from "./components/board/Board/Board";
+
 function App() {
   return (
-    <div></div>
+    <div>
+      <Board />
+    </div>
   );
 }
 
