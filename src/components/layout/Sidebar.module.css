@@ -6,7 +6,7 @@
     flex-direction: column;
     gap: 1rem;
     width: 250px;
-    min-height: 100vh;
+    min-height: 100%;
     padding: 1.5rem 1rem;
     box-sizing: border-box;
     background-color: #f8f9fa;
@@ -220,7 +220,7 @@
 }
 
 .activeProject {
-    background-color: #ede9fe;
+    background-color: #ffffff;
     color: rgb(76, 0, 255);
     font-weight: 600;
 }
@@ -334,6 +334,7 @@
         left: 0;
         z-index: 1000;
         width: 260px;
+        min-height: 100vh;
         transform: translateX(0);
         box-shadow: 4px 0 15px rgba(0, 0, 0, 0.15);
     }
