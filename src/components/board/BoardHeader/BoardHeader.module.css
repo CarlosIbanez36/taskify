@@ -1,0 +1,167 @@
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 1rem 1.5rem;
+    box-sizing: border-box;
+}
+
+.container1 {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.NomPrograma {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #1f2937;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.item, .item2 {
+    width: fit-content;
+    padding: 0.45rem 0.85rem;
+    white-space: nowrap;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.item {
+    background-color: rgb(76, 0, 255);
+    color: white;
+}
+
+.item:hover {
+    background-color: rgb(62, 0, 209);
+}
+
+.item2 {
+    background-color: #ffffff;
+    color: #1f2937;
+    border: 1px solid #d1d5db;
+    padding: 0.45rem 0.7rem;
+    font-weight: bold;
+}
+
+.item2:hover {
+    background-color: #f3f4f6;
+}
+
+/* Menú desplegable del botón "..." */
+.dropdownWrapper {
+    position: relative;
+    visibility: hidden;
+}
+
+.dropdownMenu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    min-width: 160px;
+    padding: 0.35rem;
+    display: flex;
+    flex-direction: column;
+    z-index: 500;
+}
+
+.dropdownItem {
+    background: transparent;
+    border: none;
+    padding: 0.55rem 0.75rem;
+    text-align: left;
+    font-size: 0.9rem;
+    color: #1f2937;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.dropdownItem:hover {
+    background-color: #f3f4f6;
+}
+
+/* En Web y Tablet ocultamos las opciones exclusivas de móvil dentro del "..." */
+.mobileOnlyOption {
+    display: none;
+}
+
+.container2 {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.buscador {
+    padding: 0.45rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+    width: 250px;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+}
+
+.buscador:focus {
+    border-color: rgb(76, 0, 255);
+}
+
+/* =========================================
+   ADAPTACIÓN TABLET (769px - 1024px)
+   ========================================= */
+@media (max-width: 1024px) {
+    .header {
+        padding: 1rem;
+    }
+
+    .buscador {
+        width: 220px;
+    }
+
+    .item {
+        display: none;
+    }
+}
+
+/* =========================================
+   ADAPTACIÓN MÓVIL (hasta 768px)
+   ========================================= */
+@media (max-width: 768px) {
+    .NomPrograma {
+        font-size: 1.25rem;
+    }
+
+    /* Ocultamos el botón "+ Add Task" de la barra en móvil */
+    .item {
+        display: none;
+    }
+
+    /* Mostramos "Añadir Task" y "Editar" dentro del menú "..." */
+    .mobileOnlyOption {
+        display: block;
+    }
+
+    /* El input de buscar ocupa todo el ancho debajo */
+    .buscador {
+        width: 100%;
+    }
+
+    .dropdownWrapper {
+        visibility: visible;
+    }
+}

@@ -1,11 +1,12 @@
-import Board from "./components/board/Board/Board";
+import "./App.css"
+import DashboardLayout from "./components/layout/DashboardLayout";
 
 function App() {
-  return (
-    <div>
-      <Board />
-    </div>
-  );
+  return ( 
+    <>
+    <DashboardLayout />
+    </>
+   );
 }
 
 export default App;
