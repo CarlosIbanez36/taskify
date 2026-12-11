@@ -11,9 +11,10 @@
     box-sizing: border-box;
     background-color: #f8f9fa;
     border-right: 1px solid #e0e0e0;
-    transition: width 0.25s ease, padding 0.25s ease;
+    transition: width 0.25s ease, padding 0.25s ease, transform 0.3s ease;
     overflow: hidden;
     white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .collapsed {
@@ -71,6 +72,7 @@
     width: 1.25rem;
     height: 1.25rem;
     flex-shrink: 0;
+    transition: transform 0.3s ease; /* Animación suave al girar */
 }
 
 .iconSmall {
@@ -84,6 +86,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.iconRotated {
+    transform: rotate(180deg); /* Convierte << en >> */
 }
 
 .badge {
@@ -263,4 +269,88 @@
 .collapsed .addBtn {
     justify-content: center;
     padding: 0.5rem;
+}
+
+/* =========================================
+   5. BARRA SUPERIOR PARA TABLET Y MÓVIL
+   ========================================= */
+.mobileTopBar,
+.backdrop {
+    display: none;
+}
+
+@media (max-width: 1024px) {
+    /* Fila superior fija con Hamburguesa + Logo a la izq y Campana a la dcha */
+    .mobileTopBar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        height: 56px;
+        padding: 0 1rem;
+        box-sizing: border-box;
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #e0e0e0;
+        position: sticky;
+        top: 0;
+        z-index: 800;
+    }
+
+    .mobileLeft {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .mobileBellBtn {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        padding: 0.4rem;
+        border-radius: 6px;
+        cursor: pointer;
+        color: #1f2937;
+    }
+
+    .topBellBadge {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background-color: #ff3b30;
+        color: white;
+        font-size: 0.65rem;
+        font-weight: bold;
+        padding: 0.1rem 0.35rem;
+        border-radius: 999px;
+    }
+
+    /* El menú lateral pasa a ser un cajón oculto por defecto */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        width: 260px;
+        transform: translateX(0);
+        box-shadow: 4px 0 15px rgba(0, 0, 0, 0.15);
+    }
+
+    /* En Tablet/Móvil cuando está cerrado se oculta al 100% */
+    .collapsed {
+        width: 260px;
+        transform: translateX(-100%);
+        padding: 1.5rem 1rem;
+        align-items: flex-start;
+    }
+
+    .backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.4);
+        z-index: 950;
+    }
 }
