@@ -1,4 +1,3 @@
-// import "./App.css"
 import BoardPage from "./pages/BoardPage";
 
 function App() {

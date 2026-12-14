@@ -113,7 +113,7 @@ function Sidebar({ proyectos, activeProjectId, onSelectProject, darkMode, onTogg
                                 >
                                     {isOpen ? (
                                         <>
-                                            <span className={styles.bullet}>•</span>
+                                            <span className={styles.bullet} aria-hidden="true" />
                                             <span className={styles.projectName}>{proyecto.nombre}</span>
                                         </>
                                     ) : (
