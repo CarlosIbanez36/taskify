@@ -1,41 +1,43 @@
-import { useState } from 'react';
-import AuthLayout from '../components/layout/AuthLayout';
-import Input from '../components/common/Input';
-import Button from '../components/common/Button';
+import { useState } from "react";
+import AuthLayout from "../components/layout/AuthLayout";
+import Input from "../components/common/Input";
+import Button from "../components/common/Button";
 
-export default function RegisterPage({
-  onNavigateToLogin,
-  onRegisterSuccess,
-}) {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
+const REGISTER_FEATURES = [
+  { icon: "✓", text: "Gratis para equipos de hasta 5 personas" },
+  { icon: "🛡️", text: "Tus datos cifrados y protegidos" },
+  { icon: "↻", text: "Importa tus tareas desde otras herramientas" },
+];
+
+export default function RegisterPage({ onNavigateToLogin, onRegisterSuccess }) {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [acceptTerms, setAcceptTerms] = useState(false);
   const [errors, setErrors] = useState({});
 
   const validate = () => {
     const nextErrors = {};
 
     if (!name.trim()) {
-      nextErrors.name = 'Introduce tu nombre.';
+      nextErrors.name = "Introduce tu nombre completo.";
     }
 
     if (!email.trim()) {
-      nextErrors.email = 'Introduce un correo electrónico.';
+      nextErrors.email = "Introduce un correo electrónico.";
     } else if (!/\S+@\S+\.\S+/.test(email)) {
-      nextErrors.email = 'El formato del correo no es válido.';
+      nextErrors.email = "El formato del correo no es válido.";
     }
 
     if (!password) {
-      nextErrors.password = 'Crea una contraseña.';
-    } else if (password.length < 6) {
-      nextErrors.password = 'La contraseña debe tener al menos 6 caracteres.';
+      nextErrors.password = "Crea una contraseña.";
+    } else if (password.length < 8) {
+      nextErrors.password = "La contraseña debe tener al menos 8 caracteres.";
     }
 
-    if (!confirmPassword) {
-      nextErrors.confirmPassword = 'Confirma tu contraseña.';
-    } else if (password !== confirmPassword) {
-      nextErrors.confirmPassword = 'Las contraseñas no coinciden.';
+    if (!acceptTerms) {
+      nextErrors.terms =
+        "Debes aceptar los términos y la política de privacidad.";
     }
 
     return nextErrors;
@@ -56,75 +58,111 @@ export default function RegisterPage({
 
   return (
     <AuthLayout
-      title="Crear cuenta"
-      subtitle="Regístrate para empezar a organizar proyectos y tareas."
-      footer={
+      headline="Empieza a organizarte en minutos."
+      subtitle="Crea tu cuenta gratis, invita a tu equipo y lleva cada proyecto a su siguiente nivel."
+      features={REGISTER_FEATURES}
+      statCard={
         <>
-          ¿Ya tienes cuenta?{' '}
+          <strong>+12 000 equipos</strong>
+          <span>ya organizan su trabajo con Taskify</span>
+        </>
+      }
+    >
+      <div className="auth-card">
+        <header className="auth-card__header">
+          <h2 className="auth-card__title">Crea tu cuenta</h2>
+          <p className="auth-card__subtitle">
+            Gratis, sin tarjeta de crédito. Tarda menos de un minuto.
+          </p>
+        </header>
+
+        <div className="auth-social">
+          <button type="button" className="auth-social__btn">
+            Google
+          </button>
+          <button type="button" className="auth-social__btn">
+            Apple
+          </button>
+        </div>
+
+        <div className="auth-divider">
+          <span>O CON CORREO</span>
+        </div>
+
+        <form onSubmit={handleSubmit} noValidate className="auth-card__body">
+          <Input
+            label="Nombre completo"
+            name="name"
+            type="text"
+            placeholder="Ana García"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            error={errors.name}
+            autoComplete="name"
+            required
+          />
+
+          <Input
+            label="Correo electrónico"
+            name="email"
+            type="email"
+            placeholder="tu@empresa.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            error={errors.email}
+            autoComplete="email"
+            required
+          />
+
+          <Input
+            label="Contraseña"
+            name="password"
+            type="password"
+            placeholder="Mínimo 8 caracteres"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            error={errors.password}
+            helperText="Usa al menos 8 caracteres, con números y símbolos."
+            autoComplete="new-password"
+            required
+          />
+
+          <label className="auth-terms">
+            <input
+              type="checkbox"
+              checked={acceptTerms}
+              onChange={(e) => setAcceptTerms(e.target.checked)}
+            />
+            <span>
+              Acepto los{" "}
+              <a href="#terminos" className="auth-link">
+                Términos de servicio
+              </a>{" "}
+              y la{" "}
+              <a href="#privacidad" className="auth-link">
+                Política de privacidad
+              </a>
+              .
+            </span>
+          </label>
+          {errors.terms && <p className="auth-terms__error">{errors.terms}</p>}
+
+          <Button type="submit" variant="primary" size="lg" fullWidth>
+            Crear cuenta →
+          </Button>
+        </form>
+
+        <p className="auth-card__footer">
+          ¿Ya tienes una cuenta?{" "}
           <button
             type="button"
             className="auth-link"
             onClick={onNavigateToLogin}
           >
-            Iniciar sesión
+            Inicia sesión
           </button>
-        </>
-      }
-    >
-      <form onSubmit={handleSubmit} noValidate className="auth-card__body">
-        <Input
-          label="Nombre completo"
-          name="name"
-          type="text"
-          placeholder="Tu nombre"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          error={errors.name}
-          autoComplete="name"
-          required
-        />
-
-        <Input
-          label="Correo electrónico"
-          name="email"
-          type="email"
-          placeholder="nombre@ejemplo.com"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          error={errors.email}
-          autoComplete="email"
-          required
-        />
-
-        <Input
-          label="Contraseña"
-          name="password"
-          type="password"
-          placeholder="Mínimo 6 caracteres"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          error={errors.password}
-          helperText="Usa al menos 6 caracteres."
-          autoComplete="new-password"
-          required
-        />
-
-        <Input
-          label="Repetir contraseña"
-          name="confirmPassword"
-          type="password"
-          placeholder="Repite la contraseña"
-          value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
-          error={errors.confirmPassword}
-          autoComplete="new-password"
-          required
-        />
-
-        <Button type="submit" variant="primary" size="lg" fullWidth>
-          Registrarme
-        </Button>
-      </form>
+        </p>
+      </div>
     </AuthLayout>
   );
 }
