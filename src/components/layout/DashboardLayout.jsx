@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import BoardHeader from "../board/BoardHeader/BoardHeader";
 import Sidebar from "./Sidebar";
 import styles from "./DashboardLayout.module.css";
@@ -11,15 +11,18 @@ function DashboardLayout({ children }) {
   ]);
 
   const [activeProjectId, setActiveProjectId] = useState(2);
-  // 1. Estado para el modo oscuro
   const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", darkMode);
+    return () => document.documentElement.classList.remove("dark");
+  }, [darkMode]);
 
   const activeProject = proyectos.find((p) => p.id === activeProjectId);
   const toggleDarkMode = () => setDarkMode((prev) => !prev);
 
   return (
-    /* 2. Añadimos la clase styles.dark cuando darkMode sea true */
-    <div className={`${styles.wrapper} ${darkMode ? 'dark' : ''}`}>
+    <div className={styles.wrapper}>
       <div className={styles.appLayout}>
         <Sidebar 
           proyectos={proyectos}
