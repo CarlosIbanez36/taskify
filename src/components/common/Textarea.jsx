@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 export const Textarea = ({
   label,
   error,
@@ -6,7 +8,9 @@ export const Textarea = ({
   className = "",
   ...props
 }) => {
-  const textareaId = id || props.name;
+  const generatedId = useId();
+  const textareaId = id || props.name || generatedId;
+  const errorId = error ? `${textareaId}-error` : undefined;
 
   return (
     <div
@@ -18,13 +22,18 @@ export const Textarea = ({
         </label>
       )}
       <textarea
+        {...props}
         id={textareaId}
         rows={rows}
         className="form-field__textarea"
         aria-invalid={Boolean(error)}
-        {...props}
+        aria-describedby={errorId}
       />
-      {error && <span className="form-field__error">{error}</span>}
+      {error && (
+        <span id={errorId} className="form-field__error" role="alert">
+          {error}
+        </span>
+      )}
     </div>
   );
 };
