@@ -1,0 +1,32 @@
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.project-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 480px;
+  padding: 0.75rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.project-list__title {
+  margin: 0;
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.project-list__description {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: #475569;
+}
+
+.project-list__empty {
+  color: #475569;
+  font-size: 0.95rem;
+}
