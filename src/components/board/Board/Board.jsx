@@ -24,58 +24,6 @@ function Board() {
     }));
   };
 
-<<<<<<< HEAD
-=======
-  const moveTaskToAdjacentColumn = (taskId, sourceStatus, direction, title) => {
-    const targetStatus = TASK_STATUSES[TASK_STATUSES.indexOf(sourceStatus) + direction];
-
-    if (!targetStatus) {
-      return;
-    }
-
-    setItemsByStatus((currentItems) =>
-      moveTask(currentItems, taskId, sourceStatus, {
-        type: "column",
-        status: targetStatus,
-      }),
-    );
-
-    announce(`${title} movida a ${TASK_STATUS_LABELS[targetStatus]}.`);
-  };
-
-  useEffect(
-    () =>
-      monitorForElements({
-        canMonitor: ({ source }) => source.data.type === "task",
-        onDragStart: ({ source }) => {
-          announce(`Moviendo la tarea ${source.data.title}.`);
-        },
-        onDrag: ({ source, location }) => {
-          const next = getDropIndicator(source, location);
-
-          setDropIndicator((current) => (isSameIndicator(current, next) ? current : next));
-        },
-        onDrop: ({ source, location }) => {
-          const target = findTarget(location);
-
-          setDropIndicator(null);
-
-          if (!target || target.data.taskId === source.data.taskId) {
-            announce(`Movimiento de ${source.data.title} cancelado.`);
-            return;
-          }
-
-          setItemsByStatus((currentItems) =>
-            moveTask(currentItems, source.data.taskId, source.data.status, target.data),
-          );
-
-          announce(`${source.data.title} movida a ${TASK_STATUS_LABELS[target.data.status]}.`);
-        },
-      }),
-    [],
-  );
-
->>>>>>> 83da819 (feat(board): add functionality to move tasks between adjacent columns)
   const sortedItemsByStatus = sortTasksByStatus(itemsByStatus);
 
   const handleDragStart = useCallback(
@@ -106,8 +54,22 @@ function Board() {
     [itemsByStatus],
   );
 
+  const handleMoveTask = (taskId, currentStatus, direction, title) => {
+    const currentIndex = TASK_STATUSES.indexOf(currentStatus);
+    const targetStatus = TASK_STATUSES[currentIndex + direction];
+
+    if (!targetStatus) {
+      return;
+    }
+
+    setItemsByStatus((currentItems) =>
+      moveTaskToIndex(currentItems, taskId, currentStatus, targetStatus, currentItems[targetStatus].length),
+    );
+
+    setAnnouncement(`${title} movida a ${TASK_STATUS_LABELS[targetStatus]}.`);
+  };
+
   return (
-<<<<<<< HEAD
     <>
       <section className={styles.board} data-dragging={isDragging}>
         {TASK_STATUSES.map((status) => (
@@ -123,6 +85,7 @@ function Board() {
             onDrop={handleDrop}
             clearAll={status === TASK_STATUS.COMPLETED}
             onClear={clearCompletedTasks}
+            onMoveTask={handleMoveTask}
           />
         ))}
       </section>
@@ -130,22 +93,6 @@ function Board() {
         {announcement}
       </p>
     </>
-=======
-    <section className={styles.board}>
-      {TASK_STATUSES.map((status) => (
-        <BoardColumn
-          key={status}
-          title={TASK_STATUS_LABELS[status] ?? status}
-          status={status}
-          items={sortedItemsByStatus[status]}
-          dropIndicator={dropIndicator?.status === status ? dropIndicator : null}
-          clearAll={status === TASK_STATUS.COMPLETED}
-          onClear={clearCompletedTasks}
-          onMoveTask={moveTaskToAdjacentColumn}
-        />
-      ))}
-    </section>
->>>>>>> 83da819 (feat(board): add functionality to move tasks between adjacent columns)
   );
 }
 

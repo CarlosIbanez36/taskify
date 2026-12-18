@@ -5,7 +5,6 @@ import { ICONS } from "../../common/Icon/icons";
 import IconButton from "../../common/IconButton/IconButton";
 import TaskCard from "../TaskCard/TaskCard";
 
-<<<<<<< HEAD
 function BoardColumn({
   title,
   status,
@@ -17,10 +16,8 @@ function BoardColumn({
   onDrop,
   clearAll = false,
   onClear,
+  onMoveTask,
 }) {
-=======
-function BoardColumn({ title, status, items = [], dropIndicator = null, clearAll = false, onClear, onMoveTask }) {
->>>>>>> 83da819 (feat(board): add functionality to move tasks between adjacent columns)
   const [taskListElement, setTaskListElement] = useState(null);
 
   useEffect(() => {
@@ -98,23 +95,9 @@ function BoardColumn({ title, status, items = [], dropIndicator = null, clearAll
         data-status={status}
         aria-label={`Lista de tareas en ${title}`}
       >
-<<<<<<< HEAD
         {items.length === 0 && <span className={styles.emptyState}>No hay tareas</span>}
         {items.map(({ id, ...task }) => (
-          <TaskCard key={id} id={id} {...task} />
-=======
-        {items.length === 0 && !hasEndPlaceholder && <span className={styles.emptyState}>No hay tareas</span>}
-        {items.map(({ id, ...task }, index) => (
-          <TaskCard
-            key={id}
-            id={id}
-            index={index}
-            dropEdge={dropIndicator?.taskId === id ? dropIndicator.edge : null}
-            placeholderHeight={dropIndicator?.height}
-            onMoveTask={onMoveTask}
-            {...task}
-          />
->>>>>>> 83da819 (feat(board): add functionality to move tasks between adjacent columns)
+          <TaskCard key={id} id={id} {...task} onMoveTask={onMoveTask} />
         ))}
       </div>
     </section>
