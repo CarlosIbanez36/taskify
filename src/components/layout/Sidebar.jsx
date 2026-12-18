@@ -13,16 +13,10 @@ function Sidebar({ proyectos, activeProjectId, onSelectProject, darkMode, onTogg
     useEffect(() => {
         const handleResize = () => {
             if (window.innerWidth <= 1024) {
-                // if (isOpen) {
-                    setIsOpen(false);
-                    console.log("Cerrar")
-                    console.log(isOpen)
-                // }
+                setIsOpen(false);
             } else {
-                // if (!isOpen) {
-                    setIsOpen(true);
-                    console.log("Abrir")
-                // }
+                setIsOpen(true);
+                console.log("Abrir")
             }
         };
         window.addEventListener('resize', handleResize);
