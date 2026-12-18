@@ -70,7 +70,7 @@ function TaskCard({ id, index, title, status, priority, dueDate }) {
           left: "0",
           width: `${width}px`,
           margin: "0",
-          opacity: "1",
+          opacity: "0.8",
           pointerEvents: "none",
           zIndex: "1000",
           boxShadow: "var(--shadow-md)",
