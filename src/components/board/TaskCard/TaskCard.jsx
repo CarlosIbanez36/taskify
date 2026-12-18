@@ -17,7 +17,7 @@ function getAdjacentColumns(status) {
   };
 }
 
-function TaskCard({ id, title, status, priority, dueDate }) {
+function TaskCard({ id, title, status, priority, dueDate, onMoveTask }) {
   const titleId = useId();
   const { previous, next } = getAdjacentColumns(status);
   const isOverdue = status !== TASK_STATUS.COMPLETED && isDateOverdue(dueDate);
@@ -41,12 +41,14 @@ function TaskCard({ id, title, status, priority, dueDate }) {
               title={previous ? `Mover a ${previous}` : undefined}
               label={previous ? `Mover ${title} a ${previous}` : `${title} está en la primera columna`}
               disabled={!previous}
+              onClick={() => onMoveTask(id, status, -1, title)}
             />
             <IconButton
               icon={ICONS.ARROW_RIGHT}
               title={next ? `Mover a ${next}` : undefined}
               label={next ? `Mover ${title} a ${next}` : `${title} está en la última columna`}
               disabled={!next}
+              onClick={() => onMoveTask(id, status, 1, title)}
             />
             <IconButton icon={ICONS.TRASH} variant="danger" title="Eliminar tarea" label={`Eliminar ${title}`} />
           </div>
