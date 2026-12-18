@@ -59,6 +59,7 @@
 }
 
 .taskList {
+  position: relative;
   display: flex;
   min-height: 7rem;
   flex: 1;
@@ -70,8 +71,6 @@
 }
 
 .emptyList {
-  align-items: center;
-  justify-content: center;
   border: 1px solid var(--border-color);
   background-color: var(--bg-muted-translucent);
   color: var(--text-subtle);
@@ -82,16 +81,33 @@
   box-shadow: inset 0 0 0 2px var(--color-primary);
 }
 
+.emptyState {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.dragOver .emptyState {
+  display: none;
+}
+
+.sortableGhost > article {
+  border: 2px dashed var(--color-primary);
+  background-color: var(--color-primary-subtle);
+  box-shadow: none;
+  opacity: 0.55;
+}
+
+.sortableChosen > article {
+  cursor: grabbing;
+}
+
 .title,
 .badged,
 .clearButton,
 .emptyList {
   transition: var(--theme-transitions);
-}
-
-.placeholder {
-  width: 100%;
-  border: 2px dashed var(--color-primary);
-  border-radius: var(--radius-xl);
-  background-color: var(--color-primary-subtle);
 }

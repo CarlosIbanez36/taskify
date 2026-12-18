@@ -1,4 +1,3 @@
-import { extractClosestEdge } from "@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge/extract-closest-edge";
 import { generateKeyBetween } from "fractional-indexing";
 import { TASK_STATUSES } from "./constants";
 
@@ -9,23 +8,16 @@ export function groupTasks(tasks) {
   }, {});
 }
 
-export function moveTask(itemsByStatus, taskId, sourceStatus, target) {
+export function moveTaskToIndex(itemsByStatus, taskId, sourceStatus, targetStatus, targetIndex) {
   const sourceItems = itemsByStatus[sourceStatus] ?? [];
   const task = sourceItems.find((item) => item.id === taskId);
 
-  if (!task || (target.type === "task" && target.taskId === taskId)) return itemsByStatus;
+  if (!task) return itemsByStatus;
 
-  const isSameColumn = sourceStatus === target.status;
+  const isSameColumn = sourceStatus === targetStatus;
   const updatedSource = sourceItems.filter((item) => item.id !== taskId);
-  const targetItems = isSameColumn ? updatedSource : [...(itemsByStatus[target.status] ?? [])];
-
-  const targetIndex =
-    target.type === "task" ? targetItems.findIndex((item) => item.id === target.taskId) : targetItems.length;
-
-  if (targetIndex === -1) return itemsByStatus;
-
-  const insertionIndex =
-    target.type === "task" ? targetIndex + (extractClosestEdge(target) === "bottom" ? 1 : 0) : targetIndex;
+  const targetItems = isSameColumn ? updatedSource : [...(itemsByStatus[targetStatus] ?? [])];
+  const insertionIndex = Math.max(0, Math.min(targetIndex, targetItems.length));
 
   const order = generateKeyBetween(
     targetItems[insertionIndex - 1]?.order ?? null,
@@ -34,13 +26,13 @@ export function moveTask(itemsByStatus, taskId, sourceStatus, target) {
 
   targetItems.splice(insertionIndex, 0, {
     ...task,
-    status: target.status,
+    status: targetStatus,
     order,
   });
 
   const result = {
     ...itemsByStatus,
-    [target.status]: targetItems,
+    [targetStatus]: targetItems,
   };
 
   if (!isSameColumn) {
