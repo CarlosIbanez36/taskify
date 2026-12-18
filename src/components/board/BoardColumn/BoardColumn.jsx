@@ -15,6 +15,7 @@ function BoardColumn({
   onDragEnd,
   onDrop,
   clearAll = false,
+  onClear,
 }) {
   const [taskListElement, setTaskListElement] = useState(null);
 
@@ -72,6 +73,8 @@ function BoardColumn({
               className={styles.clearButton}
               title={`Limpiar todas las tareas de ${title}`}
               aria-label={`Limpiar todas las tareas de ${title}`}
+              disabled={items.length === 0}
+              onClick={onClear}
             >
               Limpiar todo
             </button>

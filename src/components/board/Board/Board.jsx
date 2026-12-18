@@ -11,6 +11,19 @@ function Board() {
   const [isDragging, setIsDragging] = useState(false);
   const [announcement, setAnnouncement] = useState("");
 
+  const clearCompletedTasks = () => {
+    const completedCount = itemsByStatus[TASK_STATUS.COMPLETED].length;
+
+    if (completedCount === 0) {
+      return;
+    }
+
+    setItemsByStatus((currentItems) => ({
+      ...currentItems,
+      [TASK_STATUS.COMPLETED]: [],
+    }));
+  };
+
   const sortedItemsByStatus = sortTasksByStatus(itemsByStatus);
 
   const handleDragStart = useCallback(
@@ -56,6 +69,7 @@ function Board() {
             onDragEnd={setIsDragging}
             onDrop={handleDrop}
             clearAll={status === TASK_STATUS.COMPLETED}
+            onClear={clearCompletedTasks}
           />
         ))}
       </section>
