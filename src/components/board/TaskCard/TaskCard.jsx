@@ -1,8 +1,4 @@
-import { useEffect, useId, useState } from "react";
-import { draggable, dropTargetForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
-import { disableNativeDragPreview } from "@atlaskit/pragmatic-drag-and-drop/element/disable-native-drag-preview";
-import { createDragPreview } from "../../../utils/dragPreview";
-import { attachClosestEdge } from "@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge/attach-closest-edge";
+import { useId } from "react";
 import styles from "./TaskCard.module.css";
 import { TASK_STATUS, TASK_STATUSES, TASK_STATUS_LABELS } from "../../../utils/constants";
 import IconButton from "../../common/IconButton/IconButton";
@@ -21,75 +17,15 @@ function getAdjacentColumns(status) {
   };
 }
 
-function TaskCard({ id, index, dropEdge, placeholderHeight, title, status, priority, dueDate }) {
-  const [cardElement, setCardElement] = useState(null);
-  const [isDragging, setIsDragging] = useState(false);
-  const [slotElement, setSlotElement] = useState(null);
+function TaskCard({ id, title, status, priority, dueDate }) {
   const titleId = useId();
   const { previous, next } = getAdjacentColumns(status);
   const isOverdue = status !== TASK_STATUS.COMPLETED && isDateOverdue(dueDate);
 
-  useEffect(() => {
-    if (!cardElement || !slotElement) {
-      return undefined;
-    }
-
-    let preview = null;
-    const removePreview = () => {
-      preview?.remove();
-      preview = null;
-    };
-
-    const cleanupDraggable = draggable({
-      element: cardElement,
-      getInitialData: () => ({
-        type: "task",
-        taskId: id,
-        title,
-        status,
-        index,
-        height: cardElement.offsetHeight,
-      }),
-      onGenerateDragPreview: ({ nativeSetDragImage }) => disableNativeDragPreview({ nativeSetDragImage }),
-      onDragStart: ({ location }) => {
-        preview = createDragPreview(cardElement, location.initial.input);
-        setIsDragging(true);
-      },
-      onDrag: ({ location }) => {
-        const { clientX, clientY } = location.current.input;
-        preview.move(clientX, clientY);
-      },
-      onDrop: () => {
-        removePreview();
-        setIsDragging(false);
-      },
-    });
-
-    const cleanupDropTarget = dropTargetForElements({
-      element: slotElement,
-      canDrop: ({ source }) => source.data.type === "task",
-      getData: ({ input }) =>
-        attachClosestEdge(
-          { type: "task", taskId: id, status, index },
-          { element: cardElement, input, allowedEdges: ["top", "bottom"] },
-        ),
-    });
-
-    return () => {
-      removePreview();
-      cleanupDraggable();
-      cleanupDropTarget();
-    };
-  }, [cardElement, slotElement, id, index, status, title]);
-
-  const placeholder = <div className={styles.placeholder} style={{ height: placeholderHeight }} aria-hidden="true" />;
-
   return (
-    <div ref={setSlotElement} className={styles.slot}>
-      {dropEdge === "top" && placeholder}
+    <div className={styles.slot} data-task-id={id}>
       <article
-        ref={setCardElement}
-        className={`${styles.card} ${isOverdue ? styles.overdueCard : ""} ${isDragging ? styles.dragging : ""}`}
+        className={`${styles.card} ${isOverdue ? styles.overdueCard : ""}`}
         aria-labelledby={titleId}
         aria-roledescription="tarea desplazable"
       >
@@ -127,7 +63,6 @@ function TaskCard({ id, index, dropEdge, placeholderHeight, title, status, prior
           {title}
         </h3>
       </article>
-      {dropEdge === "bottom" && placeholder}
     </div>
   );
 }

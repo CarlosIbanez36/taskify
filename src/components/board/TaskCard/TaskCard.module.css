@@ -16,23 +16,12 @@
   box-shadow: var(--shadow-md);
 }
 
-.dragging {
-  cursor: grabbing;
-  opacity: 0.45;
-}
-
 .slot {
   display: flex;
   width: 100%;
   flex-direction: column;
   gap: var(--space-3);
   padding-bottom: var(--space-3);
-}
-
-.placeholder {
-  border: 2px dashed var(--color-primary);
-  border-radius: var(--radius-xl);
-  background-color: var(--color-primary-subtle);
 }
 
 .overdueCard {
@@ -104,5 +93,9 @@
   .card:hover .actions,
   .card:focus-within .actions {
     opacity: 1;
+  }
+
+  :global([data-dragging="true"]) .actions {
+    opacity: 0;
   }
 }
