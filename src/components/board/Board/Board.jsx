@@ -22,7 +22,7 @@ function Board() {
             ({ data }) => data.type === "task" || data.type === "column",
           );
 
-          if (!target) {
+          if (!target || target.data.taskId === source.data.taskId) {
             announce(`Movimiento de ${source.data.title} cancelado.`);
             return;
           }

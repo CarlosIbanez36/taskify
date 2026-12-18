@@ -42,7 +42,7 @@ function TaskCard({ id, title, status, priority, dueDate }) {
 
     const cleanupDropTarget = dropTargetForElements({
       element: cardElement,
-      canDrop: ({ source }) => source.data.type === "task" && source.data.taskId !== id,
+      canDrop: ({ source }) => source.data.type === "task",
       getData: ({ input }) =>
         attachClosestEdge(
           { type: "task", taskId: id, status },
@@ -64,7 +64,7 @@ function TaskCard({ id, title, status, priority, dueDate }) {
     <article
       ref={setCardElement}
       className={`${styles.card} ${isOverdue ? styles.overdueCard : ""} ${isDragging ? styles.dragging : ""
-        } ${dropEdge === "top" ? styles.dropAtTop : ""} ${dropEdge === "bottom" ? styles.dropAtBottom : ""}`}
+        } ${!isDragging && dropEdge === "top" ? styles.dropAtTop : ""} ${!isDragging && dropEdge === "bottom" ? styles.dropAtBottom : ""}`}
       aria-labelledby={titleId}
       aria-roledescription="tarea desplazable"
     >
