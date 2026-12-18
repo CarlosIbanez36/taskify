@@ -1,0 +1,153 @@
+diff --git a/src/components/common/Modal.jsx b/src/components/common/Modal.jsx
+index e69de29..0c03efc 100644
+--- a/src/components/common/Modal.jsx
++++ b/src/components/common/Modal.jsx
+@@ -0,0 +1,83 @@
++import { useEffect, useId } from "react";
++import "../../styles/components/Modal.css";
++
++export default function Modal({
++  isOpen,
++  onClose,
++  title,
++  variant = "center", // 'center' | 'drawer'
++  children,
++  footer = null,
++  closeOnBackdrop = true,
++  className = "",
++}) {
++  const titleId = useId();
++
++  useEffect(() => {
++    if (!isOpen) return;
++
++    const previousOverflow = document.body.style.overflow;
++    document.body.style.overflow = "hidden";
++
++    const handleKeyDown = (event) => {
++      if (event.key === "Escape" && onClose) {
++        onClose();
++      }
++    };
++
++    window.addEventListener("keydown", handleKeyDown);
++
++    return () => {
++      document.body.style.overflow = previousOverflow;
++      window.removeEventListener("keydown", handleKeyDown);
++    };
++  }, [isOpen, onClose]);
++
++  if (!isOpen) return null;
++
++  const handleBackdropClick = (event) => {
++    if (closeOnBackdrop && event.target === event.currentTarget && onClose) {
++      onClose();
++    }
++  };
++
++  return (
++    <div
++      className={`modal-backdrop modal-backdrop--${variant}`}
++      onClick={handleBackdropClick}
++      role="presentation"
++    >
++      <div
++        role="dialog"
++        aria-modal="true"
++        aria-labelledby={title ? titleId : undefined}
++        className={`modal-panel modal-panel--${variant} ${className}`.trim()}
++      >
++        <header className="modal-panel__header">
++          {title ? (
++            <h2 id={titleId} className="modal-panel__title">
++              {title}
++            </h2>
++          ) : (
++            <span />
++          )}
++
++          {onClose && (
++            <button
++              type="button"
++              onClick={onClose}
++              className="modal-panel__close"
++              aria-label="Cerrar ventana"
++            >
++              ✕
++            </button>
++          )}
++        </header>
++
++        <div className="modal-panel__body">{children}</div>
++
++        {footer && <footer className="modal-panel__footer">{footer}</footer>}
++      </div>
++    </div>
++  );
++}
+diff --git a/src/components/common/Textarea.jsx b/src/components/common/Textarea.jsx
+index e69de29..1ff9f02 100644
+--- a/src/components/common/Textarea.jsx
++++ b/src/components/common/Textarea.jsx
+@@ -0,0 +1,60 @@
++import { useId } from "react";
++import "../../styles/components/Textarea.css";
++
++export default function Textarea({
++  label,
++  name,
++  value,
++  onChange,
++  placeholder = "",
++  rows = 4,
++  error = "",
++  disabled = false,
++  required = false,
++  className = "",
++  ...rest
++}) {
++  const textareaId = useId();
++  const errorId = `${textareaId}-error`;
++
++  const wrapperClasses = [
++    "textarea-field",
++    error ? "textarea-field--error" : "",
++    disabled ? "textarea-field--disabled" : "",
++    className,
++  ]
++    .filter(Boolean)
++    .join(" ");
++
++  return (
++    <div className={wrapperClasses}>
++      {label && (
++        <label htmlFor={textareaId} className="textarea-field__label">
++          {label}
++          {required && <span className="textarea-field__required">*</span>}
++        </label>
++      )}
++
++      <textarea
++        id={textareaId}
++        name={name}
++        value={value}
++        onChange={onChange}
++        placeholder={placeholder}
++        rows={rows}
++        disabled={disabled}
++        required={required}
++        aria-invalid={Boolean(error)}
++        aria-describedby={error ? errorId : undefined}
++        className="textarea-field__control"
++        {...rest}
++      />
++
++      {error && (
++        <span id={errorId} className="textarea-field__error" role="alert">
++          {error}
++        </span>
++      )}
++    </div>
++  );
++}
