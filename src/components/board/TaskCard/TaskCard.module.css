@@ -1,15 +1,48 @@
 .card {
+  position: relative;
   width: 100%;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-xl);
   background-color: var(--bg-card);
   padding: var(--space-4);
   box-shadow: var(--shadow-sm);
-  cursor: pointer;
+  cursor: grab;
+  transition:
+    opacity var(--transition-fast),
+    var(--surface-transitions);
 }
 
 .card:hover {
   box-shadow: var(--shadow-md);
+}
+
+.dragging {
+  cursor: grabbing;
+  opacity: 0.45;
+}
+
+.dropAtTop::before,
+.dropAtBottom::after {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 3px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  content: "";
+}
+
+.dropAtTop::before {
+  top: calc(var(--space-2) * -1);
+}
+
+.dropAtBottom::after {
+  bottom: calc(var(--space-2) * -1);
+}
+
+.card:first-child.dropAtTop::before,
+.card:last-child.dropAtBottom::after {
+  display: none;
 }
 
 .overdueCard {
@@ -41,7 +74,9 @@
 .actions {
   gap: var(--space-1);
   opacity: 1;
-  transition: opacity var(--transition-fast), var(--surface-transitions);
+  transition:
+    opacity var(--transition-fast),
+    var(--surface-transitions);
 }
 
 .overdue {

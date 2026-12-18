@@ -1,4 +1,7 @@
-import { useId } from "react";
+import { useEffect, useId, useState } from "react";
+import { draggable, dropTargetForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
+import { attachClosestEdge } from "@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge/attach-closest-edge";
+import { extractClosestEdge } from "@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge/extract-closest-edge";
 import styles from "./TaskCard.module.css";
 import { TASK_STATUS, TASK_STATUSES, TASK_STATUS_LABELS } from "../../../utils/constants";
 import IconButton from "../../common/IconButton/IconButton";
@@ -17,13 +20,54 @@ function getAdjacentColumns(status) {
   };
 }
 
-function TaskCard({ title, status, priority, dueDate }) {
+function TaskCard({ id, title, status, priority, dueDate }) {
+  const [cardElement, setCardElement] = useState(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [dropEdge, setDropEdge] = useState(null);
   const titleId = useId();
   const { previous, next } = getAdjacentColumns(status);
   const isOverdue = status !== TASK_STATUS.COMPLETED && isDateOverdue(dueDate);
 
+  useEffect(() => {
+    if (!cardElement) {
+      return undefined;
+    }
+
+    const cleanupDraggable = draggable({
+      element: cardElement,
+      getInitialData: () => ({ type: "task", taskId: id, title, status }),
+      onDragStart: () => setIsDragging(true),
+      onDrop: () => setIsDragging(false),
+    });
+
+    const cleanupDropTarget = dropTargetForElements({
+      element: cardElement,
+      canDrop: ({ source }) => source.data.type === "task" && source.data.taskId !== id,
+      getData: ({ input }) =>
+        attachClosestEdge(
+          { type: "task", taskId: id, status },
+          { element: cardElement, input, allowedEdges: ["top", "bottom"] },
+        ),
+      onDragEnter: ({ self }) => setDropEdge(extractClosestEdge(self.data)),
+      onDrag: ({ self }) => setDropEdge(extractClosestEdge(self.data)),
+      onDragLeave: () => setDropEdge(null),
+      onDrop: () => setDropEdge(null),
+    });
+
+    return () => {
+      cleanupDraggable();
+      cleanupDropTarget();
+    };
+  }, [cardElement, id, status, title]);
+
   return (
-    <article className={`${styles.card} ${isOverdue ? styles.overdueCard : ""}`} aria-labelledby={titleId}>
+    <article
+      ref={setCardElement}
+      className={`${styles.card} ${isOverdue ? styles.overdueCard : ""} ${isDragging ? styles.dragging : ""
+        } ${dropEdge === "top" ? styles.dropAtTop : ""} ${dropEdge === "bottom" ? styles.dropAtBottom : ""}`}
+      aria-labelledby={titleId}
+      aria-roledescription="tarea desplazable"
+    >
       <div className={styles.header}>
         <div className={styles.meta}>
           <DueDate dueDate={dueDate} isOverdue={isOverdue} />
