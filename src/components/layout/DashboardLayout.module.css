@@ -5,7 +5,7 @@
     box-sizing: border-box;
     background-color: var(--bg-page);
     color: var(--text-primary);
-    transition: background-color 0.25s ease, color 0.25s ease;
+    transition: var(--theme-transitions);
 }
 
 .appLayout {
@@ -16,7 +16,7 @@
     border: 1px solid var(--border-color);
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    box-shadow: var(--shadow-lg);
 }
 
 .mainContent {

@@ -6,6 +6,7 @@
   background-color: var(--color-warning-bg);
   padding: var(--space-1) 0.625rem;
   color: var(--color-warning);
+  transition: var(--theme-transitions);
   font-weight: var(--font-weight-medium);
   white-space: nowrap;
 }
