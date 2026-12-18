@@ -1,4 +1,5 @@
 import { useId } from "react";
+import "../../styles/components/Input.css";
 
 export const Textarea = ({
   label,
