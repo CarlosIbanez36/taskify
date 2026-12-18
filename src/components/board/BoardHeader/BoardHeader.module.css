@@ -122,6 +122,14 @@
     border-color: var(--color-primary);
 }
 
+.NomPrograma,
+.item,
+.item2,
+.dropdownItem,
+.buscador {
+    transition: var(--theme-transitions);
+}
+
 @media (max-width: 1024px) {
     .header {
         padding: 1rem;

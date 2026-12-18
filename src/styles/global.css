@@ -86,6 +86,11 @@
   /* Transiciones */
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --surface-transitions:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+  --theme-transitions: color var(--transition-fast), var(--surface-transitions);
 }
 
 /* ==========================================================================
@@ -149,6 +154,11 @@ html.dark {
   border: 0 solid var(--border-color);
 }
 
+/* El color se anima donde se define, no en cada descendiente que lo hereda. */
+:where(*, *::before, *::after) {
+  transition: var(--surface-transitions);
+}
+
 html {
   line-height: 1.5;
   -webkit-text-size-adjust: 100%;
@@ -164,9 +174,7 @@ body {
   font-size: var(--font-size-sm);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition:
-    background-color var(--transition-fast),
-    color var(--transition-fast);
+  transition: var(--theme-transitions);
 }
 
 img,
