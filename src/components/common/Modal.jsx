@@ -1,6 +1,16 @@
 import { useEffect } from "react";
+import "./Modal.css";
 
-export const Modal = ({ isOpen, onClose, title, children, footer }) => {
+export const Modal = ({
+  isOpen,
+  onClose,
+  title,
+  children,
+  footer,
+  variant = "center",
+  side = "right",
+  size = "md",
+}) => {
   useEffect(() => {
     if (!isOpen) return;
 
@@ -24,12 +34,12 @@ export const Modal = ({ isOpen, onClose, title, children, footer }) => {
 
   return (
     <div
-      className="modal-backdrop"
+      className={`modal-backdrop modal-backdrop--${variant}${variant === "drawer" && side === "left" ? " modal-backdrop--drawer-left" : ""}`}
       role="dialog"
       aria-modal="true"
       onClick={handleBackdropClick}
     >
-      <div className="modal">
+      <div className={`modal modal--${variant}${variant === "center" ? ` modal--${size}` : ""}`}>
         <div className="modal__header">
           {title && <h2 className="modal__title">{title}</h2>}
           <button
