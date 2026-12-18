@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import styles from './Sidebar.module.css';
+import IconButton from "../common/IconButton/IconButton";
+import { ICONS } from "../common/Icon/icons";
 
 // 1. Recibimos proyectos, activeProjectId y onSelectProject desde App.jsx
 function Sidebar({ proyectos, activeProjectId, onSelectProject, darkMode, onToggleDarkMode }) {
@@ -11,9 +13,16 @@ function Sidebar({ proyectos, activeProjectId, onSelectProject, darkMode, onTogg
     useEffect(() => {
         const handleResize = () => {
             if (window.innerWidth <= 1024) {
-                setIsOpen(false);
+                // if (isOpen) {
+                    setIsOpen(false);
+                    console.log("Cerrar")
+                    console.log(isOpen)
+                // }
             } else {
-                setIsOpen(true);
+                // if (!isOpen) {
+                    setIsOpen(true);
+                    console.log("Abrir")
+                // }
             }
         };
         window.addEventListener('resize', handleResize);
@@ -63,7 +72,7 @@ function Sidebar({ proyectos, activeProjectId, onSelectProject, darkMode, onTogg
                     </button>
                 </div>
 
-                <nav className={styles.menuPrincipal}>
+                {/* <nav className={styles.menuPrincipal}>
                     <button className={styles.menuItem} title="Notificaciones">
                         <div className={styles.iconWrapper}>
                             <svg className={styles.icon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -92,7 +101,7 @@ function Sidebar({ proyectos, activeProjectId, onSelectProject, darkMode, onTogg
                         </svg>
                         {isOpen && <span>Opciones</span>}
                     </button>
-                </nav>
+                </nav> */}
 
                 <hr className={styles.divider} />
 
@@ -101,7 +110,7 @@ function Sidebar({ proyectos, activeProjectId, onSelectProject, darkMode, onTogg
 
                     <ul className={styles.projectList}>
                         {proyectos.map((proyecto) => (
-                            <li key={proyecto.id}>
+                            <li key={proyecto.id} className={styles.projectItem}>
                                 <button
                                     onClick={() => {
                                         // 2. Llamamos a la función del padre para cambiar el proyecto activo
@@ -114,7 +123,7 @@ function Sidebar({ proyectos, activeProjectId, onSelectProject, darkMode, onTogg
                                     {isOpen ? (
                                         <>
                                             <span className={styles.bullet} aria-hidden="true" />
-                                            <span className={styles.projectName}>{proyecto.nombre}</span>
+                                            <span className={styles.truncate}>{proyecto.nombre}</span>
                                         </>
                                     ) : (
                                         <span className={styles.projectInitial}>
@@ -122,6 +131,10 @@ function Sidebar({ proyectos, activeProjectId, onSelectProject, darkMode, onTogg
                                         </span>
                                     )}
                                 </button>
+                                <div className={styles.iconProyects}>
+                                    <IconButton icon={ICONS.PENCIL} title={`Editar ${proyecto.nombre}`} label={`Editar ${proyecto.nombre}`} />
+                                    <IconButton icon={ICONS.TRASH} variant="danger" title={`Eliminar ${proyecto.nombre}`} label={`Eliminar ${proyecto.nombre}`} />
+                                </div>
                             </li>
                         ))}
                     </ul>

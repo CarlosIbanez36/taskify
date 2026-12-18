@@ -96,6 +96,15 @@
   transform: rotate(180deg);
 }
 
+.iconProyects {
+  font-size: 0.8rem;
+  display: flex;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+
 .badge {
   margin-left: auto;
   background-color: var(--color-danger);
@@ -210,10 +219,15 @@
   border-radius: 6px;
   color: var(--text-secondary);
   font-size: var(--font-size-md);
+  padding-right: 4rem;
 }
 
 .projectBtn:hover {
   background-color: var(--bg-surface-secondary);
+}
+
+.projectItem {
+  position: relative;
 }
 
 .collapsed .projectBtn {
@@ -293,6 +307,12 @@
   padding: 0.5rem;
 }
 
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* =========================================
    5. BARRA SUPERIOR PARA TABLET Y MÓVIL
    ========================================= */
@@ -348,4 +368,19 @@
     background-color: var(--bg-backdrop);
     z-index: 950;
   }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .iconProyects {
+    opacity: 0;
+  }
+
+  .projectItem:hover .iconProyects {
+    opacity: 1;
+  }
+}
+
+.collapsed .iconProyects,
+.collapsed .projectItem:hover .iconProyects {
+  opacity: 0;
 }
