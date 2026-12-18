@@ -5,12 +5,12 @@ import { ICONS } from "../../common/Icon/icons";
 import IconButton from "../../common/IconButton/IconButton";
 import TaskCard from "../TaskCard/TaskCard";
 
-function BoardColumn({ title, status, items = [], clearAll = false }) {
+function BoardColumn({ title, status, items = [], dropIndicator = null, clearAll = false }) {
   const [taskListElement, setTaskListElement] = useState(null);
   const [isDragOver, setIsDragOver] = useState(false);
-  const [placeholderHeight, setPlaceholderHeight] = useState(null);
 
   const itemsCount = items.length;
+  const hasEndPlaceholder = dropIndicator?.taskId === null;
 
   useEffect(() => {
     if (!taskListElement) {
@@ -20,25 +20,10 @@ function BoardColumn({ title, status, items = [], clearAll = false }) {
     return dropTargetForElements({
       element: taskListElement,
       canDrop: ({ source }) => source.data.type === "task",
-      getData: () => ({ type: "column", status }),
-      onDrag: ({ self, source, location }) => {
-        const lastCard = taskListElement.children[itemsCount - 1];
-        const isBelowLastCard =
-          itemsCount === 0 || location.current.input.clientY > lastCard.getBoundingClientRect().bottom;
-        const isOverColumnOnly = location.current.dropTargets[0].element === self.element && isBelowLastCard;
-        const isLastOfSameColumn = source.data.status === status && source.data.index === itemsCount - 1;
-
-        setIsDragOver(true);
-        setPlaceholderHeight(isOverColumnOnly && !isLastOfSameColumn ? source.data.height : null);
-      },
-      onDragLeave: () => {
-        setIsDragOver(false);
-        setPlaceholderHeight(null);
-      },
-      onDrop: () => {
-        setIsDragOver(false);
-        setPlaceholderHeight(null);
-      },
+      getData: () => ({ type: "column", status, itemsCount }),
+      onDrag: () => setIsDragOver(true),
+      onDragLeave: () => setIsDragOver(false),
+      onDrop: () => setIsDragOver(false),
     });
   }, [status, itemsCount, taskListElement]);
 
@@ -72,16 +57,23 @@ function BoardColumn({ title, status, items = [], clearAll = false }) {
       </header>
       <div
         ref={setTaskListElement}
-        className={`${styles.taskList} ${items.length === 0 && placeholderHeight === null ? styles.emptyList : ""} ${isDragOver ? styles.dragOver : ""
+        className={`${styles.taskList} ${items.length === 0 && !hasEndPlaceholder ? styles.emptyList : ""} ${isDragOver ? styles.dragOver : ""
           }`}
         aria-label={`Lista de tareas en ${title}`}
       >
-        {items.length === 0 && placeholderHeight === null && <span className={styles.emptyState}>No hay tareas</span>}
+        {items.length === 0 && !hasEndPlaceholder && <span className={styles.emptyState}>No hay tareas</span>}
         {items.map(({ id, ...task }, index) => (
-          <TaskCard key={id} id={id} index={index} {...task} />
+          <TaskCard
+            key={id}
+            id={id}
+            index={index}
+            dropEdge={dropIndicator?.taskId === id ? dropIndicator.edge : null}
+            placeholderHeight={dropIndicator?.height}
+            {...task}
+          />
         ))}
-        {placeholderHeight !== null && (
-          <div className={styles.placeholder} style={{ height: placeholderHeight }} aria-hidden="true" />
+        {hasEndPlaceholder && (
+          <div className={styles.placeholder} style={{ height: dropIndicator.height }} aria-hidden="true" />
         )}
       </div>
     </section>
