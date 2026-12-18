@@ -8,6 +8,9 @@ import TaskCard from "../TaskCard/TaskCard";
 function BoardColumn({ title, status, items = [], clearAll = false }) {
   const [taskListElement, setTaskListElement] = useState(null);
   const [isDragOver, setIsDragOver] = useState(false);
+  const [placeholderHeight, setPlaceholderHeight] = useState(null);
+
+  const itemsCount = items.length;
 
   useEffect(() => {
     if (!taskListElement) {
@@ -18,11 +21,26 @@ function BoardColumn({ title, status, items = [], clearAll = false }) {
       element: taskListElement,
       canDrop: ({ source }) => source.data.type === "task",
       getData: () => ({ type: "column", status }),
-      onDrag: () => setIsDragOver(true),
-      onDragLeave: () => setIsDragOver(false),
-      onDrop: () => setIsDragOver(false),
+      onDrag: ({ self, source, location }) => {
+        const lastCard = taskListElement.children[itemsCount - 1];
+        const isBelowLastCard =
+          itemsCount === 0 || location.current.input.clientY > lastCard.getBoundingClientRect().bottom;
+        const isOverColumnOnly = location.current.dropTargets[0].element === self.element && isBelowLastCard;
+        const isLastOfSameColumn = source.data.status === status && source.data.index === itemsCount - 1;
+
+        setIsDragOver(true);
+        setPlaceholderHeight(isOverColumnOnly && !isLastOfSameColumn ? source.data.height : null);
+      },
+      onDragLeave: () => {
+        setIsDragOver(false);
+        setPlaceholderHeight(null);
+      },
+      onDrop: () => {
+        setIsDragOver(false);
+        setPlaceholderHeight(null);
+      },
     });
-  }, [status, taskListElement]);
+  }, [status, itemsCount, taskListElement]);
 
   return (
     <section className={styles.section}>
@@ -54,14 +72,16 @@ function BoardColumn({ title, status, items = [], clearAll = false }) {
       </header>
       <div
         ref={setTaskListElement}
-        className={`${styles.taskList} ${items.length === 0 ? styles.emptyList : ""} ${isDragOver ? styles.dragOver : ""
+        className={`${styles.taskList} ${items.length === 0 && placeholderHeight === null ? styles.emptyList : ""} ${isDragOver ? styles.dragOver : ""
           }`}
         aria-label={`Lista de tareas en ${title}`}
       >
-        {items.length === 0 ? (
-          <span className={styles.emptyState}>No hay tareas</span>
-        ) : (
-          items.map(({ id, ...task }) => <TaskCard key={id} id={id} {...task} />)
+        {items.length === 0 && placeholderHeight === null && <span className={styles.emptyState}>No hay tareas</span>}
+        {items.map(({ id, ...task }, index) => (
+          <TaskCard key={id} id={id} index={index} {...task} />
+        ))}
+        {placeholderHeight !== null && (
+          <div className={styles.placeholder} style={{ height: placeholderHeight }} aria-hidden="true" />
         )}
       </div>
     </section>

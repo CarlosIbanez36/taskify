@@ -89,3 +89,10 @@
 .emptyList {
   transition: var(--theme-transitions);
 }
+
+.placeholder {
+  width: 100%;
+  border: 2px dashed var(--color-primary);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-primary-subtle);
+}
