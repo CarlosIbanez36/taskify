@@ -18,7 +18,7 @@ function BoardColumn({ title, status, items = [], clearAll = false }) {
       element: taskListElement,
       canDrop: ({ source }) => source.data.type === "task",
       getData: () => ({ type: "column", status }),
-      onDragEnter: () => setIsDragOver(true),
+      onDrag: () => setIsDragOver(true),
       onDragLeave: () => setIsDragOver(false),
       onDrop: () => setIsDragOver(false),
     });
