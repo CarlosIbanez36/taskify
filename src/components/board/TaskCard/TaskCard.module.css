@@ -39,10 +39,17 @@
 .dropAtBottom::after {
   bottom: calc(var(--space-2) * -1);
 }
-
 .card:first-child.dropAtTop::before,
 .card:last-child.dropAtBottom::after {
-  display: none;
+  margin: 0 var(--space-2);
+}
+
+.card:first-child.dropAtTop {
+  margin-top: var(--space-2);
+}
+
+.card:last-child.dropAtBottom {
+  margin-bottom: var(--space-2);
 }
 
 .overdueCard {
