@@ -16,8 +16,15 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberSession, setRememberSession] = useState(false);
+  const [socialNotice, setSocialNotice] = useState("");
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSocialAuth = (provider) => {
+    setSocialNotice(
+      `El inicio de sesión con ${provider} todavía no está conectado en esta versión.`,
+    );
+  };
 
   const validate = () => {
     const nextErrors = {};
@@ -86,13 +93,27 @@ export default function LoginPage() {
         </header>
 
         <div className="auth-social">
-          <button type="button" className="auth-social__btn">
+          <button
+            type="button"
+            className="auth-social__btn"
+            onClick={() => handleSocialAuth("Google")}
+          >
             Google
           </button>
-          <button type="button" className="auth-social__btn">
+          <button
+            type="button"
+            className="auth-social__btn"
+            onClick={() => handleSocialAuth("Apple")}
+          >
             Apple
           </button>
         </div>
+
+        {socialNotice && (
+          <p className="auth-card__subtitle" role="status">
+            {socialNotice}
+          </p>
+        )}
 
         <div className="auth-divider">
           <span>O CON CORREO</span>
