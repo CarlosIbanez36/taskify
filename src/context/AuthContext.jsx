@@ -1,35 +1,39 @@
-cat << "EOF" > src / context / AuthContext.jsx;
-import { createContext, useContext, useEffect, useState } from "react";
-import { subscribeToAuthChanges, logoutUser } from "../services/authService";
+import { createContext, useContext, useState } from "react";
+import { authService } from "../services/authService";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const unsubscribe = subscribeToAuthChanges((currentUser) => {
-      setUser(currentUser);
-      setLoading(false);
-    });
-    return () => unsubscribe();
-  }, []);
+  async function login(credentials) {
+    const loggedUser = await authService.login(credentials);
+    setUser(loggedUser);
+    return loggedUser;
+  }
 
-  const logout = () => logoutUser();
+  async function register(data) {
+    const createdUser = await authService.register(data);
+    setUser(createdUser);
+    return createdUser;
+  }
+
+  async function logout() {
+    await authService.logout();
+    setUser(null);
+  }
 
   return (
-    <AuthContext.Provider value={{ user, loading, logout }}>
+    <AuthContext.Provider value={{ user, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   );
 }
 
 export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth debe usarse dentro de un AuthProvider");
+  const ctx = useContext(AuthContext);
+  if (!ctx) {
+    throw new Error("useAuth debe usarse dentro de AuthProvider");
   }
-  return context;
+  return ctx;
 }
-EOF;
