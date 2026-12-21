@@ -1,32 +1,20 @@
-// Stub temporal para probar AuthContext y rutas en feat/auth-router.
-// Sustituir por el authService.js real de Firebase cuando se fusione.
+export const authService = {
+  async login(credentials) {
+    return {
+      id: "demo-user",
+      email: credentials?.email ?? "user@taskify.local",
+    };
+  },
 
-let currentUser = null;
-const listeners = new Set();
+  async register(data) {
+    return {
+      id: "demo-user",
+      email: data?.email ?? "user@taskify.local",
+      name: data?.name ?? "Usuario",
+    };
+  },
 
-const notify = () => {
-  listeners.forEach((cb) => cb(currentUser));
-};
-
-export const registerUser = async (email, password, name = "") => {
-  currentUser = { id: "temp-uid", email, name };
-  notify();
-  return currentUser;
-};
-
-export const loginUser = async (email) => {
-  currentUser = { id: "temp-uid", email };
-  notify();
-  return currentUser;
-};
-
-export const logoutUser = async () => {
-  currentUser = null;
-  notify();
-};
-
-export const subscribeToAuthChanges = (callback) => {
-  listeners.add(callback);
-  callback(currentUser);
-  return () => listeners.delete(callback);
+  async logout() {
+    return true;
+  },
 };
