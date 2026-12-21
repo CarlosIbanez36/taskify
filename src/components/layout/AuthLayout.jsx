@@ -1,11 +1,37 @@
-export function AuthLayout({ title, subtitle, children }) {
+import "./AuthLayout.css";
+
+export function AuthLayout({
+  headline,
+  subtitle,
+  features = [],
+  statCard,
+  children,
+}) {
   return (
-    <div style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: "1.5rem" }}>
-      <div style={{ width: "100%", maxWidth: "420px", padding: "2rem", borderRadius: "12px", border: "1px solid #e5e7eb" }}>
-        {title && <h1>{title}</h1>}
-        {subtitle && <p>{subtitle}</p>}
-        {children}
-      </div>
+    <div className="auth-layout">
+      <section className="auth-layout__brand">
+        <div className="auth-layout__brand-inner">
+          {headline && <h1 className="auth-layout__headline">{headline}</h1>}
+          {subtitle && <p className="auth-layout__subtitle">{subtitle}</p>}
+
+          {features.length > 0 && (
+            <ul className="auth-features">
+              {features.map((item, idx) => (
+                <li key={idx} className="auth-features__item">
+                  <span className="auth-features__icon" aria-hidden="true">
+                    {item.icon}
+                  </span>
+                  <span>{item.text}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {statCard && <div className="auth-layout__stat">{statCard}</div>}
+        </div>
+      </section>
+
+      <main className="auth-layout__panel">{children}</main>
     </div>
   );
 }
