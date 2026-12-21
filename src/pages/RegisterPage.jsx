@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import AuthLayout from "../components/layout/AuthLayout";
 import Input from "../components/common/Input";
 import Button from "../components/common/Button";
+import { registerUser } from "../services/authService";
 
 const REGISTER_FEATURES = [
   { icon: "✓", text: "Gratis para equipos de hasta 5 personas" },
@@ -9,12 +11,14 @@ const REGISTER_FEATURES = [
   { icon: "↻", text: "Importa tus tareas desde otras herramientas" },
 ];
 
-export default function RegisterPage({ onNavigateToLogin, onRegisterSuccess }) {
+export default function RegisterPage() {
+  const navigate = useNavigate();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const validate = () => {
     const nextErrors = {};
@@ -43,17 +47,25 @@ export default function RegisterPage({ onNavigateToLogin, onRegisterSuccess }) {
     return nextErrors;
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     const validationErrors = validate();
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) return;
 
-    onRegisterSuccess?.({
-      name: name.trim(),
-      email: email.trim(),
-    });
+    setIsSubmitting(true);
+    try {
+      await registerUser(email.trim(), password, name.trim());
+      navigate("/");
+    } catch (error) {
+      setErrors({
+        form:
+          error?.message || "No se pudo crear la cuenta. Inténtalo de nuevo.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -90,6 +102,12 @@ export default function RegisterPage({ onNavigateToLogin, onRegisterSuccess }) {
         </div>
 
         <form onSubmit={handleSubmit} noValidate className="auth-card__body">
+          {errors.form && (
+            <p className="auth-error" role="alert">
+              {errors.form}
+            </p>
+          )}
+
           <Input
             label="Nombre completo"
             name="name"
@@ -147,8 +165,14 @@ export default function RegisterPage({ onNavigateToLogin, onRegisterSuccess }) {
           </label>
           {errors.terms && <p className="auth-terms__error">{errors.terms}</p>}
 
-          <Button type="submit" variant="primary" size="lg" fullWidth>
-            Crear cuenta →
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            fullWidth
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Creando cuenta..." : "Crear cuenta →"}
           </Button>
         </form>
 
@@ -157,7 +181,7 @@ export default function RegisterPage({ onNavigateToLogin, onRegisterSuccess }) {
           <button
             type="button"
             className="auth-link"
-            onClick={onNavigateToLogin}
+            onClick={() => navigate("/login")}
           >
             Inicia sesión
           </button>

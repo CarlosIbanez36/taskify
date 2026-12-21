@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import AuthLayout from "../components/layout/AuthLayout";
 import Input from "../components/common/Input";
 import Button from "../components/common/Button";
+import { loginUser } from "../services/authService";
 
 const LOGIN_FEATURES = [
   { icon: "▦", text: "Tableros kanban para ver el avance de un vistazo" },
@@ -9,11 +11,13 @@ const LOGIN_FEATURES = [
   { icon: "👥", text: "Colabora con tu equipo en tiempo real" },
 ];
 
-export default function LoginPage({ onNavigateToRegister, onLoginSuccess }) {
+export default function LoginPage() {
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberSession, setRememberSession] = useState(false);
   const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const validate = () => {
     const nextErrors = {};
@@ -31,18 +35,24 @@ export default function LoginPage({ onNavigateToRegister, onLoginSuccess }) {
     return nextErrors;
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     const validationErrors = validate();
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) return;
 
-    onLoginSuccess?.({
-      name: email.split("@")[0] || "Usuario demo",
-      email: email.trim(),
-      rememberSession,
-    });
+    setIsSubmitting(true);
+    try {
+      await loginUser(email.trim(), password);
+      navigate("/");
+    } catch (error) {
+      setErrors({
+        form: error?.message || "No se pudo iniciar sesión. Revisa tus datos.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -89,6 +99,12 @@ export default function LoginPage({ onNavigateToRegister, onLoginSuccess }) {
         </div>
 
         <form onSubmit={handleSubmit} noValidate className="auth-card__body">
+          {errors.form && (
+            <p className="auth-error" role="alert">
+              {errors.form}
+            </p>
+          )}
+
           <Input
             label="Correo electrónico"
             name="email"
@@ -130,8 +146,14 @@ export default function LoginPage({ onNavigateToRegister, onLoginSuccess }) {
             <span>Mantener la sesión iniciada</span>
           </label>
 
-          <Button type="submit" variant="primary" size="lg" fullWidth>
-            Iniciar sesión →
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            fullWidth
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Iniciando sesión..." : "Iniciar sesión →"}
           </Button>
         </form>
 
@@ -140,7 +162,7 @@ export default function LoginPage({ onNavigateToRegister, onLoginSuccess }) {
           <button
             type="button"
             className="auth-link"
-            onClick={onNavigateToRegister}
+            onClick={() => navigate("/register")}
           >
             Regístrate gratis
           </button>
