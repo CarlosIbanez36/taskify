@@ -26,3 +26,23 @@ export const registerUser = (email, password, name) =>
   authService.register({ email, password, name });
 
 export const logoutUser = () => authService.logout();
+
+const SESSION_KEY = "taskify_auth_session";
+
+export function subscribeToAuthState(callback) {
+  const raw =
+    window.localStorage.getItem(SESSION_KEY) ||
+    window.sessionStorage.getItem(SESSION_KEY);
+
+  let parsed = null;
+  if (raw) {
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      parsed = null;
+    }
+  }
+
+  callback(parsed);
+  return () => {};
+}
