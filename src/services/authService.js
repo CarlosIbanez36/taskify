@@ -18,3 +18,11 @@ export const authService = {
     return true;
   },
 };
+
+export const loginUser = (email, password) =>
+  authService.login({ email, password });
+
+export const registerUser = (email, password, name) =>
+  authService.register({ email, password, name });
+
+export const logoutUser = () => authService.logout();
