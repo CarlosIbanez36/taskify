@@ -11,10 +11,15 @@ function Sidebar({ proyectos, activeProjectId, onSelectProject, darkMode, onTogg
 
     function handleConfirmDelete () {
         setIsModalOpen(false)
+        // Añadir para eliminar, añadir moc
     }
     
     function handleDeleteClick () {
         setIsModalOpen(true)
+    }
+
+    function handleEditClick () {
+
     }
 
     // const tieneNotificaciones = true;
@@ -124,22 +129,22 @@ function Sidebar({ proyectos, activeProjectId, onSelectProject, darkMode, onTogg
                                         if (window.innerWidth <= 1024) setIsOpen(false);
                                     }}
                                     className={`${styles.projectBtn} ${activeProjectId === proyecto.id ? styles.activeProject : ''}`}
-                                    title={proyecto.nombre}
+                                    title={proyecto.name}
                                 >
                                     {isOpen ? (
                                         <>
                                             <span className={styles.bullet} aria-hidden="true" />
-                                            <span className={styles.truncate}>{proyecto.nombre}</span>
+                                            <span className={styles.truncate}>{proyecto.name}</span>
                                         </>
                                     ) : (
                                         <span className={styles.projectInitial}>
-                                            {proyecto.nombre.charAt(0).toUpperCase()}
+                                            {proyecto.name.charAt(0).toUpperCase()}
                                         </span>
                                     )}
                                 </button>
                                 <div className={styles.iconProyects}>
-                                    <IconButton icon={ICONS.PENCIL} title={`Editar ${proyecto.nombre}`} label={`Editar ${proyecto.nombre}`} />
-                                    <IconButton icon={ICONS.TRASH} onClick={handleDeleteClick} variant="danger" title={`Eliminar ${proyecto.nombre}`} label={`Eliminar ${proyecto.nombre}`} />
+                                    <IconButton icon={ICONS.PENCIL} onClick={handleDeleteClick} title={`Editar ${proyecto.name}`} label={`Editar ${proyecto.name}`} />
+                                    <IconButton icon={ICONS.TRASH} onClick={handleDeleteClick} variant="danger" title={`Eliminar ${proyecto.name}`} label={`Eliminar ${proyecto.name}`} />
                                 </div>
                             </li>
                         ))}

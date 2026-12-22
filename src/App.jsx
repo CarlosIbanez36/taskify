@@ -8,22 +8,23 @@ import RegisterPage from "./pages/RegisterPage";
 
 function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<PublicOnlyRoute />}>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
-          </Route>
+    // <AuthProvider>
+    //   <BrowserRouter>
+    //     <Routes>
+    //       <Route element={<PublicOnlyRoute />}>
+    //         <Route path="/login" element={<LoginPage />} />
+    //         <Route path="/register" element={<RegisterPage />} />
+    //       </Route>
 
-          <Route element={<ProtectedRoute />}>
-            <Route path="/" element={<BoardPage />} />
-          </Route>
+    //       <Route element={<ProtectedRoute />}>
+    //         <Route path="/" element={<BoardPage />} />
+    //       </Route>
 
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </BrowserRouter>
-    </AuthProvider>
+    //       <Route path="*" element={<Navigate to="/" replace />} />
+    //     </Routes>
+    //   </BrowserRouter>
+    // </AuthProvider>
+    <BoardPage />
   );
 }
 

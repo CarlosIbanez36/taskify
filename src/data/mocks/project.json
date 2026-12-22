@@ -1,0 +1,14 @@
+[
+    {
+        "id": "project1",
+        "name": "Primer proyecto"
+    },
+    {
+        "id": "project2",
+        "name": "Nombre proyecto"
+    },
+    {
+        "id": "project3",
+        "name": "Personal"
+    }
+]
