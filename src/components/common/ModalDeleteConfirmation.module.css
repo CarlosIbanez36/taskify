@@ -1,0 +1,12 @@
+/* Centrar y dar espacio */
+.buttonBox {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    justify-content: end;
+    border-top: 1px solid #e2e8f0;
+}
+
+.contentBox {
+    padding: 1rem 1.25rem;
+}

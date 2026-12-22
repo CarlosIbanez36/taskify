@@ -2,27 +2,33 @@ import { useState, useEffect } from 'react';
 import styles from './Sidebar.module.css';
 import IconButton from "../common/IconButton/IconButton";
 import { ICONS } from "../common/Icon/icons";
+import ModalDeleteConfirmation from '../common/ModalDeleteConfirmation';
 
 // 1. Recibimos proyectos, activeProjectId y onSelectProject desde App.jsx
 function Sidebar({ proyectos, activeProjectId, onSelectProject, darkMode, onToggleDarkMode }) {
     const [isOpen, setIsOpen] = useState(window.innerWidth > 1024);
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
-    const tieneNotificaciones = true;
-    const numNotificaciones = 3;
+    function handleConfirmDelete () {
+        setIsModalOpen(false)
+    }
+    
+    function handleDeleteClick () {
+        setIsModalOpen(true)
+    }
+
+    // const tieneNotificaciones = true;
+    // const numNotificaciones = 3;
 
     useEffect(() => {
         const handleResize = () => {
             if (window.innerWidth <= 1024) {
-                // if (isOpen) {
-                    setIsOpen(false);
-                    console.log("Cerrar")
-                    console.log(isOpen)
-                // }
+                setIsOpen(false);
+                console.log("Cerrar")
+                console.log(isOpen)
             } else {
-                // if (!isOpen) {
-                    setIsOpen(true);
-                    console.log("Abrir")
-                // }
+                setIsOpen(true);
+                console.log("Abrir")
             }
         };
         window.addEventListener('resize', handleResize);
@@ -133,11 +139,13 @@ function Sidebar({ proyectos, activeProjectId, onSelectProject, darkMode, onTogg
                                 </button>
                                 <div className={styles.iconProyects}>
                                     <IconButton icon={ICONS.PENCIL} title={`Editar ${proyecto.nombre}`} label={`Editar ${proyecto.nombre}`} />
-                                    <IconButton icon={ICONS.TRASH} variant="danger" title={`Eliminar ${proyecto.nombre}`} label={`Eliminar ${proyecto.nombre}`} />
+                                    <IconButton icon={ICONS.TRASH} onClick={handleDeleteClick} variant="danger" title={`Eliminar ${proyecto.nombre}`} label={`Eliminar ${proyecto.nombre}`} />
                                 </div>
                             </li>
                         ))}
                     </ul>
+
+                    <ModalDeleteConfirmation isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} onConfirm={handleConfirmDelete}/>
 
                     <button className={styles.addBtn} title="Añadir proyecto">
                         <svg className={styles.iconSmall} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
