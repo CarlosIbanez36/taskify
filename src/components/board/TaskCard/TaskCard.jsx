@@ -17,47 +17,53 @@ function getAdjacentColumns(status) {
   };
 }
 
-function TaskCard({ title, status, priority, dueDate }) {
+function TaskCard({ id, title, status, priority, dueDate }) {
   const titleId = useId();
   const { previous, next } = getAdjacentColumns(status);
   const isOverdue = status !== TASK_STATUS.COMPLETED && isDateOverdue(dueDate);
 
   return (
-    <article className={`${styles.card} ${isOverdue ? styles.overdueCard : ""}`} aria-labelledby={titleId}>
-      <div className={styles.header}>
-        <div className={styles.meta}>
-          <DueDate dueDate={dueDate} isOverdue={isOverdue} />
-          <Priority priority={priority} />
+    <div className={styles.slot} data-task-id={id}>
+      <article
+        className={`${styles.card} ${isOverdue ? styles.overdueCard : ""}`}
+        aria-labelledby={titleId}
+        aria-roledescription="tarea desplazable"
+      >
+        <div className={styles.header}>
+          <div className={styles.meta}>
+            <DueDate dueDate={dueDate} isOverdue={isOverdue} />
+            <Priority priority={priority} />
+          </div>
+
+          <div className={styles.actions} aria-label={`Acciones de ${title}`}>
+            <IconButton
+              icon={ICONS.ARROW_LEFT}
+              title={previous ? `Mover a ${previous}` : undefined}
+              label={previous ? `Mover ${title} a ${previous}` : `${title} está en la primera columna`}
+              disabled={!previous}
+            />
+            <IconButton
+              icon={ICONS.ARROW_RIGHT}
+              title={next ? `Mover a ${next}` : undefined}
+              label={next ? `Mover ${title} a ${next}` : `${title} está en la última columna`}
+              disabled={!next}
+            />
+            <IconButton icon={ICONS.TRASH} variant="danger" title="Eliminar tarea" label={`Eliminar ${title}`} />
+          </div>
         </div>
 
-        <div className={styles.actions} aria-label={`Acciones de ${title}`}>
-          <IconButton
-            icon={ICONS.ARROW_LEFT}
-            title={previous ? `Mover a ${previous}` : undefined}
-            label={previous ? `Mover ${title} a ${previous}` : `${title} está en la primera columna`}
-            disabled={!previous}
-          />
-          <IconButton
-            icon={ICONS.ARROW_RIGHT}
-            title={next ? `Mover a ${next}` : undefined}
-            label={next ? `Mover ${title} a ${next}` : `${title} está en la última columna`}
-            disabled={!next}
-          />
-          <IconButton icon={ICONS.TRASH} variant="danger" title="Eliminar tarea" label={`Eliminar ${title}`} />
-        </div>
-      </div>
+        {isOverdue && (
+          <p className={styles.overdue}>
+            <Icon icon={ICONS.CIRCLE_EXCLAMATION} />
+            Vencida
+          </p>
+        )}
 
-      {isOverdue && (
-        <p className={styles.overdue}>
-          <Icon icon={ICONS.CIRCLE_EXCLAMATION} />
-          Vencida
-        </p>
-      )}
-
-      <h3 id={titleId} className={styles.title}>
-        {title}
-      </h3>
-    </article>
+        <h3 id={titleId} className={styles.title}>
+          {title}
+        </h3>
+      </article>
+    </div>
   );
 }
 

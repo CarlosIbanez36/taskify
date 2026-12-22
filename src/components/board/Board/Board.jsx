@@ -1,25 +1,68 @@
+import { useCallback, useState } from "react";
 import styles from "./Board.module.css";
-import tasks from "../../../data/mocks/task.json";
+import initialTasks from "../../../data/mocks/task.json";
 import BoardColumn from "../BoardColumn/BoardColumn";
 import { TASK_STATUSES, TASK_STATUS, TASK_STATUS_LABELS } from "../../../utils/constants";
+import { groupTasks, moveTaskToIndex, sortTasksByStatus } from "../../../utils/taskUtils";
 
 function Board() {
-  const itemsByStatus = TASK_STATUSES.reduce((collection, status) => {
-    collection[status] = tasks.filter((task) => task.status === status);
-    return collection;
-  }, {});
+  const [itemsByStatus, setItemsByStatus] = useState(() => groupTasks(initialTasks));
+  const [dragOverStatus, setDragOverStatus] = useState(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
+
+  const sortedItemsByStatus = sortTasksByStatus(itemsByStatus);
+
+  const handleDragStart = useCallback(
+    (taskId, status) => {
+      const task = itemsByStatus[status].find((item) => item.id === taskId);
+      setIsDragging(true);
+      setAnnouncement(`Moviendo la tarea ${task.title}.`);
+    },
+    [itemsByStatus],
+  );
+
+  const handleDrop = useCallback(
+    (taskId, sourceStatus, targetStatus, sourceIndex, targetIndex) => {
+      setDragOverStatus(null);
+
+      const task = itemsByStatus[sourceStatus].find((item) => item.id === taskId);
+      if (sourceStatus === targetStatus && sourceIndex === targetIndex) {
+        setAnnouncement(`Movimiento de ${task.title} cancelado.`);
+        return;
+      }
+
+      setItemsByStatus((currentItems) =>
+        moveTaskToIndex(currentItems, taskId, sourceStatus, targetStatus, targetIndex),
+      );
+
+      setAnnouncement(`${task.title} movida a ${TASK_STATUS_LABELS[targetStatus]}.`);
+    },
+    [itemsByStatus],
+  );
 
   return (
-    <section className={styles.board}>
-      {TASK_STATUSES.map((status) => (
-        <BoardColumn
-          key={status}
-          title={TASK_STATUS_LABELS[status] ?? status}
-          items={itemsByStatus[status]}
-          clearAll={status === TASK_STATUS.COMPLETED}
-        />
-      ))}
-    </section>
+    <>
+      <section className={styles.board} data-dragging={isDragging}>
+        {TASK_STATUSES.map((status) => (
+          <BoardColumn
+            key={status}
+            title={TASK_STATUS_LABELS[status] ?? status}
+            status={status}
+            items={sortedItemsByStatus[status]}
+            isDragOver={dragOverStatus === status}
+            onDragStart={handleDragStart}
+            onDragOver={setDragOverStatus}
+            onDragEnd={setIsDragging}
+            onDrop={handleDrop}
+            clearAll={status === TASK_STATUS.COMPLETED}
+          />
+        ))}
+      </section>
+      <p className={styles.liveRegion} role="status" aria-live="polite" aria-atomic="true">
+        {announcement}
+      </p>
+    </>
   );
 }
 

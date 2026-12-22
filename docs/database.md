@@ -33,6 +33,7 @@ La persistencia en **Cloud Firestore** se estructura en tres colecciones princip
   "title": "Prepare UXPin prototype",
   "description": "Define the main interface sections",
   "status": "pending",
+  "order": "a0",
   "priority": "medium",
   "dueDate": "2026-12-15",
   "createdAt": "2026-11-27T10:05:00Z",

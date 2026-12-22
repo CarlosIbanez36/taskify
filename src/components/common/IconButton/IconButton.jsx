@@ -1,7 +1,7 @@
 import Icon from "../Icon/Icon";
 import styles from "./IconButton.module.css";
 
-function IconButton({ icon, label, title, variant = "default", disabled = false, className = "" }) {
+function IconButton({ icon, label, title, variant = "default", disabled = false, className = "", onClick }) {
   return (
     <button
       type="button"
@@ -9,6 +9,7 @@ function IconButton({ icon, label, title, variant = "default", disabled = false,
       title={title}
       aria-label={label}
       disabled={disabled}
+      onClick={onClick}
     >
       <Icon icon={icon} />
     </button>
