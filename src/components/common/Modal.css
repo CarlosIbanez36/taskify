@@ -62,7 +62,7 @@
   font-size: 1.4rem;
 }
 
-.modal__body { flex: 1; padding: 1.25rem; overflow-y: auto; }
+.modal__body { flex: 1; overflow-y: auto; font-size: 1rem;}
 
 .modal__footer {
   display: flex;

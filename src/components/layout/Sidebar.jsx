@@ -17,7 +17,6 @@ function Sidebar({ proyectos, activeProjectId, onSelectProject, darkMode, onTogg
         setIsModalOpen(true)
     }
 
-
     // const tieneNotificaciones = true;
     // const numNotificaciones = 3;
 
@@ -140,13 +139,13 @@ function Sidebar({ proyectos, activeProjectId, onSelectProject, darkMode, onTogg
                                 </button>
                                 <div className={styles.iconProyects}>
                                     <IconButton icon={ICONS.PENCIL} title={`Editar ${proyecto.nombre}`} label={`Editar ${proyecto.nombre}`} />
-                                    <IconButton icon={ICONS.TRASH} variant="danger" title={`Eliminar ${proyecto.nombre}`} label={`Eliminar ${proyecto.nombre}`} onClick={handleDeleteClick} />
+                                    <IconButton icon={ICONS.TRASH} onClick={handleDeleteClick} variant="danger" title={`Eliminar ${proyecto.nombre}`} label={`Eliminar ${proyecto.nombre}`} />
                                 </div>
                             </li>
                         ))}
                     </ul>
 
-                    <ModalDeleteConfirmation isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}/>
+                    <ModalDeleteConfirmation isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} onConfirm={handleConfirmDelete}/>
 
                     <button className={styles.addBtn} title="Añadir proyecto">
                         <svg className={styles.iconSmall} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
