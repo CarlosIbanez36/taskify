@@ -5,17 +5,24 @@ import { ICONS } from "../common/Icon/icons";
 import ModalDeleteConfirmation from '../common/ModalDeleteConfirmation';
 
 // 1. Recibimos proyectos, activeProjectId y onSelectProject desde App.jsx
-function Sidebar({ proyectos, activeProjectId, onSelectProject, darkMode, onToggleDarkMode }) {
+function Sidebar({ proyectos, activeProjectId, onSelectProject, darkMode, onToggleDarkMode, onDeleteProject }) {
     const [isOpen, setIsOpen] = useState(window.innerWidth > 1024);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [currentProject, setCurrentProject] = useState(null);
+
+    useEffect(() => {
+        if (!isModalOpen) 
+        setCurrentProject(null)
+    }, [isModalOpen])
 
     function handleConfirmDelete () {
         setIsModalOpen(false)
-        // Añadir para eliminar, añadir moc
+        onDeleteProject(currentProject.id)
     }
     
-    function handleDeleteClick () {
+    function handleDeleteClick (project) {
         setIsModalOpen(true)
+        setCurrentProject(project)
     }
 
     function handleEditClick () {
@@ -144,7 +151,7 @@ function Sidebar({ proyectos, activeProjectId, onSelectProject, darkMode, onTogg
                                 </button>
                                 <div className={styles.iconProyects}>
                                     <IconButton icon={ICONS.PENCIL} onClick={handleDeleteClick} title={`Editar ${proyecto.name}`} label={`Editar ${proyecto.name}`} />
-                                    <IconButton icon={ICONS.TRASH} onClick={handleDeleteClick} variant="danger" title={`Eliminar ${proyecto.name}`} label={`Eliminar ${proyecto.name}`} />
+                                    <IconButton icon={ICONS.TRASH} onClick={() => handleDeleteClick(proyecto)} variant="danger" title={`Eliminar ${proyecto.name}`} label={`Eliminar ${proyecto.name}`} />
                                 </div>
                             </li>
                         ))}

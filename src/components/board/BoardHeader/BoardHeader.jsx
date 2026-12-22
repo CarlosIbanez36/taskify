@@ -10,7 +10,7 @@ function BoardHeader({ project }) {
             <div className={styles.container1}>
                 {/* Mostramos project.nombre */}
                 <span className={styles.NomPrograma}>
-                    {project ? project.nombre : 'Sin proyecto'}
+                    {project ? project.name : 'Sin proyecto'}
                 </span>
                 
                 <div className={styles.actions}>

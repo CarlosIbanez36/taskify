@@ -24,11 +24,16 @@ function DashboardLayout({ children }) {
   const activeProject = projects.find((p) => p.id === activeProjectId);
   const toggleDarkMode = () => setDarkMode((prev) => !prev);
 
+  function onDeleteProject(projectId){
+
+  }
+
   return (
     <div className={styles.wrapper}>
       <div className={styles.appLayout}>
         <Sidebar 
           // proyectos={proyectos}
+          onDeleteProject={onDeleteProject}
           proyectos={projects}
           activeProjectId={activeProjectId}
           onSelectProject={setActiveProjectId}
