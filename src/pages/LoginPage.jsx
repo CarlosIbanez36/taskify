@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { AuthLayout } from "../components/layout/AuthLayout";
 import Input from "../components/form/Input";
 import Button from "../components/common/Button";
-import { loginUser } from "../services/authService";
+import { useAuth } from "../context/AuthContext";
+import { getSafeRedirect } from "../utils/redirectUtils";
 
 const LOGIN_FEATURES = [
   { icon: "▦", text: "Tableros kanban para ver el avance de un vistazo" },
@@ -13,6 +14,8 @@ const LOGIN_FEATURES = [
 
 export default function LoginPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberSession, setRememberSession] = useState(false);
@@ -51,8 +54,8 @@ export default function LoginPage() {
 
     setIsSubmitting(true);
     try {
-      await loginUser(email.trim(), password);
-      navigate("/");
+      await login(email.trim(), password, rememberSession);
+      navigate(getSafeRedirect(location.state?.from), { replace: true });
     } catch (error) {
       setErrors({
         form: error?.message || "No se pudo iniciar sesión. Revisa tus datos.",
@@ -183,7 +186,7 @@ export default function LoginPage() {
           <button
             type="button"
             className="auth-link"
-            onClick={() => navigate("/register")}
+            onClick={() => navigate("/register", { state: location.state })}
           >
             Regístrate gratis
           </button>

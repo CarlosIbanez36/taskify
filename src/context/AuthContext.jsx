@@ -1,5 +1,12 @@
-import { createContext, useContext, useEffect, useState } from "react";
 import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import {
+  getCurrentUser,
   loginUser,
   logoutUser,
   registerUser,
@@ -11,30 +18,42 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const isRegisteringRef = useRef(false);
 
   useEffect(() => {
     const unsubscribe = subscribeToAuthState((nextUser) => {
-      setUser(nextUser);
       setLoading(false);
+
+      // createUserWithEmailAndPassword inicia sesión antes de que termine
+      // updateProfile. Ignoramos ese estado intermedio y publicamos el
+      // resultado final cuando termina la acción register.
+      if (!isRegisteringRef.current) {
+        setUser(nextUser);
+      }
     });
 
-    return () => {
-      if (typeof unsubscribe === "function") {
-        unsubscribe();
-      }
-    };
+    return unsubscribe;
   }, []);
 
-  async function login(email, password, options = {}) {
-    const session = await loginUser(email, password, options);
-    setUser(session);
-    return session;
+  async function login(email, password, rememberSession = false) {
+    const nextUser = await loginUser(email, password, rememberSession);
+    setUser(nextUser);
+    return nextUser;
   }
 
-  async function register(name, email, password, options = {}) {
-    const session = await registerUser(name, email, password, options);
-    setUser(session);
-    return session;
+  async function register(name, email, password) {
+    isRegisteringRef.current = true;
+
+    try {
+      const nextUser = await registerUser(name, email, password);
+      setUser(nextUser);
+      return nextUser;
+    } catch (error) {
+      setUser(getCurrentUser());
+      throw error;
+    } finally {
+      isRegisteringRef.current = false;
+    }
   }
 
   async function logout() {
@@ -44,13 +63,7 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider
-      value={{
-        user,
-        loading,
-        login,
-        register,
-        logout,
-      }}
+      value={{ user, loading, login, register, logout }}
     >
       {children}
     </AuthContext.Provider>
@@ -59,8 +72,10 @@ export function AuthProvider({ children }) {
 
 export function useAuth() {
   const context = useContext(AuthContext);
+
   if (!context) {
     throw new Error("useAuth debe usarse dentro de AuthProvider");
   }
+
   return context;
 }

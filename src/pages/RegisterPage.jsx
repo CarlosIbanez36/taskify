@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { AuthLayout } from "../components/layout/AuthLayout";
 import Input from "../components/form/Input";
 import Button from "../components/common/Button";
-import { registerUser } from "../services/authService";
+import { useAuth } from "../context/AuthContext";
+import { getSafeRedirect } from "../utils/redirectUtils";
 
 const REGISTER_FEATURES = [
   { icon: "✓", text: "Gratis para equipos de hasta 5 personas" },
@@ -13,6 +14,8 @@ const REGISTER_FEATURES = [
 
 export default function RegisterPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { register } = useAuth();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -56,8 +59,8 @@ export default function RegisterPage() {
 
     setIsSubmitting(true);
     try {
-      await registerUser(email.trim(), password, name.trim());
-      navigate("/");
+      await register(name.trim(), email.trim(), password);
+      navigate(getSafeRedirect(location.state?.from), { replace: true });
     } catch (error) {
       setErrors({
         form:
@@ -181,7 +184,7 @@ export default function RegisterPage() {
           <button
             type="button"
             className="auth-link"
-            onClick={() => navigate("/login")}
+            onClick={() => navigate("/login", { state: location.state })}
           >
             Inicia sesión
           </button>

@@ -1,48 +1,110 @@
-export const authService = {
-  async login(credentials) {
-    return {
-      id: "demo-user",
-      email: credentials?.email ?? "user@taskify.local",
-    };
-  },
+import {
+  browserLocalPersistence,
+  browserSessionPersistence,
+  createUserWithEmailAndPassword,
+  deleteUser,
+  onAuthStateChanged,
+  setPersistence,
+  signInWithEmailAndPassword,
+  signOut,
+  updateProfile,
+} from "firebase/auth";
+import { getAuthErrorMessage } from "../utils/authErrors";
+import { auth } from "./firebase";
 
-  async register(data) {
-    return {
-      id: "demo-user",
-      email: data?.email ?? "user@taskify.local",
-      name: data?.name ?? "Usuario",
-    };
-  },
-
-  async logout() {
-    return true;
-  },
-};
-
-export const loginUser = (email, password) =>
-  authService.login({ email, password });
-
-export const registerUser = (email, password, name) =>
-  authService.register({ email, password, name });
-
-export const logoutUser = () => authService.logout();
-
-const SESSION_KEY = "taskify_auth_session";
-
-export function subscribeToAuthState(callback) {
-  const raw =
-    window.localStorage.getItem(SESSION_KEY) ||
-    window.sessionStorage.getItem(SESSION_KEY);
-
-  let parsed = null;
-  if (raw) {
-    try {
-      parsed = JSON.parse(raw);
-    } catch {
-      parsed = null;
-    }
+function toAuthUser(firebaseUser, displayName = firebaseUser?.displayName) {
+  if (!firebaseUser) {
+    return null;
   }
 
-  callback(parsed);
-  return () => {};
+  return {
+    uid: firebaseUser.uid,
+    email: firebaseUser.email ?? null,
+    displayName: displayName || null,
+  };
 }
+
+function toAuthError(error) {
+  const translatedError = new Error(getAuthErrorMessage(error), {
+    cause: error,
+  });
+
+  if (error?.code) {
+    translatedError.code = error.code;
+  }
+
+  return translatedError;
+}
+
+export function getCurrentUser() {
+  return toAuthUser(auth.currentUser);
+}
+
+export async function loginUser(email, password, rememberSession = false) {
+  try {
+    const persistence = rememberSession
+      ? browserLocalPersistence
+      : browserSessionPersistence;
+
+    // La persistencia debe quedar resuelta antes de iniciar sesión.
+    await setPersistence(auth, persistence);
+
+    const credential = await signInWithEmailAndPassword(auth, email, password);
+    return toAuthUser(credential.user);
+  } catch (error) {
+    throw toAuthError(error);
+  }
+}
+
+export async function registerUser(name, email, password) {
+  try {
+    const displayName = name.trim();
+    const credential = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password,
+    );
+
+    try {
+      await updateProfile(credential.user, { displayName });
+    } catch (profileError) {
+      try {
+        await deleteUser(credential.user);
+      } catch (rollbackError) {
+        // Conservamos el error original y dejamos rastro del fallo de compensación.
+        console.error(
+          "No se pudo revertir el usuario creado en Firebase Auth.",
+          rollbackError,
+        );
+      }
+
+      throw profileError;
+    }
+
+    return toAuthUser(credential.user, displayName);
+  } catch (error) {
+    throw toAuthError(error);
+  }
+}
+
+export async function logoutUser() {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    throw toAuthError(error);
+  }
+}
+
+export function subscribeToAuthState(callback) {
+  return onAuthStateChanged(auth, (firebaseUser) => {
+    callback(toAuthUser(firebaseUser));
+  });
+}
+
+export const authService = {
+  login: loginUser,
+  register: registerUser,
+  logout: logoutUser,
+  subscribeToAuthState,
+  getCurrentUser,
+};
