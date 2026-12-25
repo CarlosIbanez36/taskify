@@ -10,7 +10,7 @@ import {
   updateProfile,
 } from "firebase/auth";
 import { getAuthErrorMessage } from "../utils/authErrors";
-import { auth } from "./firebase";
+import { auth } from '../config/firebase.js';
 
 function toAuthUser(firebaseUser, displayName = firebaseUser?.displayName) {
   if (!firebaseUser) {
